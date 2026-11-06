@@ -1,5 +1,5 @@
 import ReyPerfil from "../../assets/ReyPerfil.jpg";
-import Logo from "../../assets/Rey.png";
+import Logo from "../../assets/leon-icono.svg";
 import "./AnimatedLogo.css";
 
 // El logo se desvanece y aparece la foto (animación en AnimatedLogo.css).

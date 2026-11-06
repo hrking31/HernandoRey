@@ -1,6 +1,6 @@
 import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import LogoRey from "../../assets/Rey.svg";
+import LogoRey from "../../assets/leon-naranja.svg";
 import ThemeSwitcher from "../ThemeSwitcher/ThemeSwitcher";
 import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
 import { MenuNavBar } from "../../Data/Data";

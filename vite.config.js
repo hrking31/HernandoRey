@@ -48,7 +48,9 @@ export default defineConfig({
           "Hola, soy Hernando Rey. Código que transforma las ideas en realidad",
         start_url: "/",
         display: "standalone",
-        background_color: "#e7562e",
+        // Fondo de la pantalla que Android muestra al abrir la app: el mismo
+        // naranja del león, para que no se note el borde del ícono.
+        background_color: "#E55112",
         theme_color: "#e7562e",
         icons: [
           {
@@ -62,6 +64,13 @@ export default defineConfig({
             sizes: "512x512",
             type: "image/png",
             purpose: "any",
+          },
+          {
+            // Versión con margen: Android recorta el ícono en círculo o gota.
+            src: "/web-app-manifest-maskable-512x512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "maskable",
           },
         ],
       },
