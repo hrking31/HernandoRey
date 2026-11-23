@@ -103,7 +103,7 @@ export default function CvEditor() {
     <Card>
       <h2 className="mb-1 text-xl font-black">Datos del CV</h2>
       <p className="mb-4 text-sm text-muted dark:text-muted-dark">
-        Lo que guardes aquí cambia la página Sobre mí y el PDF que genera el botón "Generar PDF ATS". Después
+        Lo que guardes aquí cambia la página Sobre mí y el PDF que genera el botón &quot;Generar PDF ATS&quot;. Después
         de guardar, vuelve a generar el PDF para que lo recoja.
       </p>
 
