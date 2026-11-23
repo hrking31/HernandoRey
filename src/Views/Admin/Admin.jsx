@@ -8,6 +8,7 @@ import CvUpload from "../../Components/Admin/CvUpload";
 import CvEditor from "../../Components/Admin/CvEditor";
 import LandingEditor from "../../Components/Admin/LandingEditor";
 import ProjectsAdmin from "../../Components/Admin/ProjectsAdmin";
+import SeguridadMfa from "../../Components/Admin/SeguridadMfa";
 import { Button } from "../../Components/Admin/ui";
 
 export default function Admin() {
@@ -36,6 +37,7 @@ export default function Admin() {
           <LandingEditor />
           <CvEditor />
           <ProjectsAdmin />
+          <SeguridadMfa />
         </Section>
       </Page>
     </FeedbackProvider>
