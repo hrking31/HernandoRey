@@ -1,5 +1,5 @@
 import { Document, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
-import { buildResume, defaultData } from "../../content/cvDefault";
+import { buildResume, emptyData } from "../../content/cvStore";
 
 // PDF del CV pensado para que lo lean los sistemas de selección (ATS): una
 // sola columna, texto real, sin iconos ni tablas y en el orden Perfil →
@@ -64,8 +64,8 @@ function Lead({ text }) {
 const prettyPhone = (p) => p.replace(/^\+57(\d{3})(\d{3})(\d{4})$/, "+57 $1 $2 $3");
 const noProtocol = (url) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-export default function CvDocument({ lang = "es" }) {
-  const r = buildResume(defaultData, lang);
+export default function CvDocument({ lang = "es", data = emptyData }) {
+  const r = buildResume(data, lang);
   const fullName = `${r.firstName[0]}${r.firstName.slice(1).toLowerCase()} ${r.lastName[0]}${r.lastName
     .slice(1)
     .toLowerCase()}`;

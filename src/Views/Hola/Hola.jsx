@@ -96,6 +96,9 @@ export default function Hola() {
 
       <Divider className="mb-6 min-[900px]:mb-11" />
 
+      {/* Las secciones salen solo si hay datos (llegan de Firestore). */}
+      {jobs.length > 0 && (
+      <>
       {/* break-inside-avoid: al imprimir, el título no queda solo al final de una hoja. */}
       <Section className="mb-8 min-[900px]:mb-12 print:break-inside-avoid">
         <SubTitle className="mb-6">
@@ -124,7 +127,11 @@ export default function Hola() {
       </Section>
 
       <Divider className="mb-6 min-[900px]:mb-11" />
+      </>
+      )}
 
+      {studies.length > 0 && (
+      <>
       <Section className="mb-8 min-[900px]:mb-12 print:break-inside-avoid">
         <SubTitle className="mb-5">
           <RevealText>{t("about.education")}</RevealText>
@@ -142,6 +149,8 @@ export default function Hola() {
       </Section>
 
       <Divider className="mb-6 min-[900px]:mb-11" />
+      </>
+      )}
 
       <Section className="mb-4 min-[900px]:mb-6 print:break-inside-avoid">
         <SubTitle className="mb-5">

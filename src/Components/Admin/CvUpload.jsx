@@ -5,6 +5,7 @@ import { LuFileText, LuUpload } from "react-icons/lu";
 import { db } from "../Firebase/Firebase";
 import { storage } from "../Firebase/storage";
 import { useCvUrls } from "../../hooks/useCvUrl";
+import { loadCvData } from "../../content/cvStore";
 import { useToast } from "./feedback";
 import { Button, Card } from "./ui";
 
@@ -72,16 +73,18 @@ function CvSlot({ slot, currentUrl }) {
     setUploading(false);
   };
 
-  // Arma el PDF ATS en el navegador con los datos de src/content/cvDefault.js.
-  // La librería se descarga solo al pulsar el botón (import dinámico).
+  // Arma el PDF ATS en el navegador con los datos del CV guardados desde
+  // este panel (config/cvData). La librería se descarga solo
+  // al pulsar el botón (import dinámico).
   const handleGenerate = async () => {
     setGenerating(true);
     try {
-      const [{ pdf }, { default: CvDocument }] = await Promise.all([
+      const [{ pdf }, { default: CvDocument }, data] = await Promise.all([
         import("@react-pdf/renderer"),
         import("./CvDocument"),
+        loadCvData(true),
       ]);
-      const blob = await pdf(<CvDocument lang={slot.lang} />).toBlob();
+      const blob = await pdf(<CvDocument lang={slot.lang} data={data} />).toBlob();
       await publish(blob);
     } catch (error) {
       console.error(`Error al generar el ${slot.name}:`, error);
