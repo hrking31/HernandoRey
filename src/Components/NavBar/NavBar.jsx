@@ -1,4 +1,5 @@
-import { NavLink, useLocation } from "react-router-dom";
+import { useRef } from "react";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import LogoRey from "../../assets/leon-naranja.svg";
 import ThemeSwitcher from "../ThemeSwitcher/ThemeSwitcher";
@@ -25,9 +26,28 @@ function Controls({ className }) {
   );
 }
 
+// Acceso al panel sin enlace visible (la app instalada no tiene barra de
+// direcciones): 6 toques sobre el logo en menos de 3 segundos. Si no hay sesión
+// abierta, el panel pide el ingreso. No es un candado: lo que protege el panel
+// es la cuenta y las reglas de Firebase.
+const ADMIN_TAPS = 6;
+const ADMIN_WINDOW_MS = 3000;
+
 export default function NavBar() {
   const { t } = useTranslation();
   const { to } = useLang();
+  const navigate = useNavigate();
+  const taps = useRef([]);
+
+  const handleLogoClick = (e) => {
+    const now = Date.now();
+    taps.current = [...taps.current.filter((time) => now - time < ADMIN_WINDOW_MS), now];
+    if (taps.current.length >= ADMIN_TAPS) {
+      taps.current = [];
+      e.preventDefault();
+      navigate("/admin");
+    }
+  };
 
   return (
     <>
@@ -42,6 +62,7 @@ export default function NavBar() {
             to={to("/")}
             end
             aria-label={t("nav.home")}
+            onClick={handleLogoClick}
             className="flex items-center gap-1 [@media(hover:hover)]:hover:animate-pulse-scale"
           >
             <img src={LogoRey} alt="" className="h-10 w-auto min-[993px]:h-12" />
