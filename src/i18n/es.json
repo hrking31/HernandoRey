@@ -103,22 +103,7 @@
       { "text": "CV", "mostrarEn": "solo-pantalla" }
     ],
     "experience": "Experiencia",
-    "jobs": [
-      {
-        "when": "2024 – hoy",
-        "role": "Desarrollador Full Stack freelance",
-        "items": [
-          "<b>Ferrequipos De La Costa:</b> tienda, modo kiosco, cotizaciones, cuentas de cobro y cartera; Cloud Functions y pruebas con Vitest.",
-          "<b>VoxDei:</b> sistema de proyección para iglesias con panel de control y usuarios con permisos.",
-          "<b>Alarma ITX:</b> 8 sensores ESP32 con firmware propio, gráficas en tiempo real y alertas por Telegram."
-        ]
-      }
-    ],
     "education": "Educación",
-    "studies": [
-      { "title": "Bootcamp de Desarrollo Web Full Stack · Henry", "detail": "2023" },
-      { "title": "Ingeniería Electrónica", "detail": "Politécnico de la Costa Atlántica · 2015" }
-    ],
     "tech": "Tecnologías",
     "daily": "Uso a diario",
     "dailyNote": "Las verás en mis proyectos.",

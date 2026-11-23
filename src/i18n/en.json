@@ -115,22 +115,7 @@
       { "text": "CV", "mostrarEn": "solo-pantalla" }
     ],
     "experience": "Experience",
-    "jobs": [
-      {
-        "when": "2024 – present",
-        "role": "Freelance Full Stack Developer",
-        "items": [
-          "<b>Ferrequipos De La Costa:</b> online store, kiosk mode, quotes, billing statements and accounts receivable; Cloud Functions and tests with Vitest.",
-          "<b>VoxDei:</b> church projection system with a control panel and role-based user permissions.",
-          "<b>Alarma ITX:</b> 8 ESP32 sensors with custom firmware, real-time charts and Telegram alerts."
-        ]
-      }
-    ],
     "education": "Education",
-    "studies": [
-      { "title": "Full Stack Web Development Bootcamp · Henry", "detail": "2023" },
-      { "title": "Electronics Engineering", "detail": "Politécnico de la Costa Atlántica · 2015" }
-    ],
     "tech": "Technologies",
     "daily": "Daily stack",
     "dailyNote": "You'll see them in my projects.",

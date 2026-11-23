@@ -18,19 +18,31 @@ import {
   buttonSecondary,
 } from "../../Components/Layout/Layout";
 import useCvUrl from "../../hooks/useCvUrl";
+import useCvData from "../../hooks/useCvData";
 import { useLang } from "../../i18n/lang";
 
 // Las partes en <b> de los textos (es.json) salen en negrita; <name>, en naranja.
 const bold = { b: <strong className="font-black" /> };
 const intro = { name: <strong className="font-black text-brand-strong dark:text-brand" /> };
 
+// "Proyecto: descripción" -> el nombre del proyecto (antes de los dos puntos) en negrita.
+function Achievement({ text }) {
+  const i = text.indexOf(": ");
+  if (i === -1) return text;
+  return (
+    <>
+      <strong className="font-black">{text.slice(0, i + 1)}</strong>
+      {text.slice(i + 1)}
+    </>
+  );
+}
+
 // Página "Sobre mí" (/sobre-mi). Ctrl+P aquí imprime el CV completo.
 export default function Hola() {
   const { t } = useTranslation();
   const { to } = useLang();
   const cvUrl = useCvUrl();
-  const jobs = t("about.jobs", { returnObjects: true });
-  const studies = t("about.studies", { returnObjects: true });
+  const { employmentHistory: jobs, education: studies } = useCvData();
 
   return (
     <Page>
@@ -90,16 +102,19 @@ export default function Hola() {
           <RevealText>{t("about.experience")}</RevealText>
         </SubTitle>
         <div className="grid gap-5.5">
-          {jobs.map((job, j) => (
-            <div key={job.role} className="grid gap-2 border-l-[3px] border-brand pl-4.5">
+          {jobs.map((job) => (
+            <div
+              key={`${job.jobTitle}-${job.startDate}`}
+              className="grid gap-2 border-l-[3px] border-brand pl-4.5"
+            >
               <p className="text-sm font-extrabold text-muted tabular-nums dark:text-muted-dark">
-                {job.when}
+                {job.startDate} – {job.endDate}
               </p>
-              <h3 className="text-[1.35rem] leading-[1.2] font-black">{job.role}</h3>
+              <h3 className="text-[1.35rem] leading-[1.2] font-black">{job.jobTitle}</h3>
               <ul className={`grid list-disc gap-1.5 pl-4.5 ${bodyText}`}>
-                {job.items.map((_, k) => (
-                  <li key={k}>
-                    <Trans i18nKey={`about.jobs.${j}.items.${k}`} components={bold} />
+                {job.achievements.map((text) => (
+                  <li key={text}>
+                    <Achievement text={text} />
                   </li>
                 ))}
               </ul>
@@ -116,9 +131,11 @@ export default function Hola() {
         </SubTitle>
         <ol className="grid gap-3.5">
           {studies.map((study) => (
-            <li key={study.title} className="grid gap-0.5">
-              <b className="text-[clamp(1rem,1rem+0.3vw,1.2rem)] font-extrabold">{study.title}</b>
-              <span className="font-semibold text-muted dark:text-muted-dark">{study.detail}</span>
+            <li key={study.degree} className="grid gap-0.5">
+              <b className="text-[clamp(1rem,1rem+0.3vw,1.2rem)] font-extrabold">{study.degree}</b>
+              <span className="font-semibold text-muted dark:text-muted-dark">
+                {study.school} · {study.graduationDate}
+              </span>
             </li>
           ))}
         </ol>
