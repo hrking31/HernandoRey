@@ -17,8 +17,21 @@ export default defineConfig({
         // Los artículos del blog NO se precargan: con muchos, cada visitante
         // nuevo bajaría megas que no va a leer. Se guardan en caché recién
         // cuando alguien abre uno (y así sigue funcionando sin internet).
-        globIgnores: ["**/articulo-*.js"],
+        // Tampoco el generador de PDF del panel (react-pdf pesa ~1,2 MB): solo
+        // lo usa el administrador, no tiene sentido que lo baje cada visitante.
+        globIgnores: ["**/articulo-*.js", "**/react-pdf*.js", "**/CvDocument-*.js"],
         runtimeCaching: [
+          {
+            // Se guarda la primera vez que el administrador genera un PDF y se
+            // queda hasta que una versión nueva (otro hash en el nombre) la
+            // reemplace; maxEntries borra las versiones viejas.
+            urlPattern: ({ url }) => /\/assets\/(react-pdf|CvDocument)[^/]*\.js$/.test(url.pathname),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "generador-pdf",
+              expiration: { maxEntries: 6 },
+            },
+          },
           {
             urlPattern: ({ url }) => /\/assets\/articulo-[^/]+\.js$/.test(url.pathname),
             handler: "CacheFirst",
