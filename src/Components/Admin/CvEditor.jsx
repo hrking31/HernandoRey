@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { LuPlus, LuSave, LuTrash2 } from "react-icons/lu";
+import { LuPlus, LuTrash2 } from "react-icons/lu";
 import { clone, loadCvData, saveCvData } from "../../content/cvStore";
 import { useToast } from "./feedback";
-import { Button, Card, Field, Input, TextArea } from "./ui";
+import useWarnBeforeLeave from "../../hooks/useWarnBeforeLeave";
+import { Button, Card, Field, Input, Plegable, SaveButton, TextArea } from "./ui";
 
 // Editor de los datos del CV. Lo que se guarda aquí (config/cvData) lo leen la
 // página Sobre mí y el botón "Generar PDF ATS": un solo lugar para los dos.
@@ -62,16 +63,26 @@ function ItemList({ items, blank, addLabel, onChange, render }) {
 export default function CvEditor() {
   const [data, setData] = useState(null);
   const [lang, setLang] = useState("es");
+  const [saved, setSaved] = useState(""); // lo último guardado, para saber si hay cambios
   const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
   const toast = useToast();
 
   useEffect(() => {
     let active = true;
-    loadCvData(true).then((d) => active && setData(clone(d)));
+    loadCvData(true).then((d) => {
+      if (!active) return;
+      const loaded = clone(d);
+      setData(loaded);
+      setSaved(JSON.stringify(loaded));
+    });
     return () => {
       active = false;
     };
   }, []);
+
+  const dirty = data !== null && JSON.stringify(data) !== saved;
+  useWarnBeforeLeave(dirty);
 
   if (!data) {
     return (
@@ -89,10 +100,14 @@ export default function CvEditor() {
   const handleSave = async () => {
     setSaving(true);
     try {
-      setData(clone(await saveCvData(data)));
+      const clean = clone(await saveCvData(data));
+      setData(clean);
+      setSaved(JSON.stringify(clean));
+      setFailed(false);
       toast("Datos del CV guardados");
     } catch (error) {
       console.error("Error al guardar los datos del CV:", error);
+      setFailed(true);
       toast("No se pudieron guardar los datos del CV", "error");
     } finally {
       setSaving(false);
@@ -100,8 +115,7 @@ export default function CvEditor() {
   };
 
   return (
-    <Card>
-      <h2 className="mb-1 text-xl font-black">Datos del CV</h2>
+    <Plegable title="Datos del CV" dirty={dirty}>
       <p className="mb-4 text-sm text-muted dark:text-muted-dark">
         Los cambios se reflejarán en “Sobre mí” y en el PDF ATS. Guarda los cambios y vuelve a generar el PDF para
         actualizarlo.
@@ -270,11 +284,11 @@ export default function CvEditor() {
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <Button onClick={handleSave} disabled={saving}>
-          <LuSave aria-hidden="true" className="size-4" />
-          {saving ? "Guardando…" : "Guardar datos del CV"}
-        </Button>
+        <SaveButton
+          status={saving ? "saving" : failed ? "error" : dirty ? "dirty" : "clean"}
+          onClick={handleSave}
+        />
       </div>
-    </Card>
+    </Plegable>
   );
 }

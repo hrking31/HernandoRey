@@ -7,7 +7,7 @@ import { storage } from "../Firebase/storage";
 import { useCvUrls } from "../../hooks/useCvUrl";
 import { loadCvData } from "../../content/cvStore";
 import { useToast } from "./feedback";
-import { Button, Card } from "./ui";
+import { Button, Plegable } from "./ui";
 
 // Los dos CV. El botón "Descargar CV" del sitio baja el del idioma de la
 // página (config/cv: url y urlEn). Cada archivo tiene su regla en storage.rules.
@@ -116,13 +116,12 @@ export default function CvUpload() {
   const urls = useCvUrls();
 
   return (
-    <Card>
-      <h2 className="mb-4 text-xl font-black">CV Hernando Rey</h2>
+    <Plegable title="CV Hernando Rey">
       <div className="grid gap-6">
         {SLOTS.map((slot) => (
           <CvSlot key={slot.lang} slot={slot} currentUrl={urls[slot.lang]} />
         ))}
       </div>
-    </Card>
+    </Plegable>
   );
 }

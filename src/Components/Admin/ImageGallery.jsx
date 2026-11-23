@@ -4,7 +4,7 @@ import { LuRefreshCw, LuTrash2 } from "react-icons/lu";
 import { storage } from "../Firebase/storage";
 import { storagePath } from "../../utils/storage";
 import { useConfirm, useToast } from "./feedback";
-import { Button, Card } from "./ui";
+import { Button, Plegable } from "./ui";
 
 const FOLDERS = ["logos", "capturas"];
 
@@ -60,10 +60,9 @@ export default function ImageGallery({ usedUrls }) {
   const unused = images?.filter((i) => !used.has(i.path)).length ?? 0;
 
   return (
-    <Card>
+    <Plegable title="Imágenes">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-black">Imágenes</h2>
           <p className="text-sm text-muted dark:text-muted-dark">
             {images === null
               ? "Cargando…"
@@ -121,6 +120,6 @@ export default function ImageGallery({ usedUrls }) {
           })}
         </ul>
       )}
-    </Card>
+    </Plegable>
   );
 }

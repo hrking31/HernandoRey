@@ -21,7 +21,7 @@ import { duplicatesOf, toList } from "../../utils/lists";
 import { useConfirm, useToast } from "./feedback";
 import ImageGallery from "./ImageGallery";
 import ProjectForm from "./ProjectForm";
-import { Button, Card } from "./ui";
+import { Button, Card, Plegable } from "./ui";
 
 const EMPTY = {
   text: "",
@@ -221,10 +221,9 @@ export default function ProjectsAdmin() {
 
   return (
     <>
-      <Card>
+      <Plegable title="Proyectos" dirty={dirty.size > 0}>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-black">Proyectos</h2>
             <p className="text-sm text-muted dark:text-muted-dark">
               Se muestran en este orden en la página Proyectos.
             </p>
@@ -341,7 +340,7 @@ export default function ProjectsAdmin() {
             );
           })}
         </ol>
-      </Card>
+      </Plegable>
 
       <ImageGallery usedUrls={usedUrls} />
     </>
