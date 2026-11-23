@@ -36,15 +36,15 @@ function CvSlot({ slot, currentUrl }) {
   const [uploadedUrl, setUploadedUrl] = useState("");
   const [file, setFile] = useState(null);
   const [uploading, setUploading] = useState(false);
+  const [generating, setGenerating] = useState(false);
   const toast = useToast();
   const cvUrl = uploadedUrl || currentUrl;
 
-  const handleUpload = async () => {
-    if (!file) return;
-    setUploading(true);
+  // Sube un PDF (archivo elegido o recién generado) a la ranura de este idioma.
+  const publish = async (pdfFile) => {
     try {
       const cvRef = ref(storage, slot.file);
-      await uploadBytes(cvRef, file, {
+      await uploadBytes(cvRef, pdfFile, {
         contentType: "application/pdf",
         contentDisposition: `attachment; filename=${slot.file}`,
       });
@@ -56,13 +56,38 @@ function CvSlot({ slot, currentUrl }) {
         { merge: true }
       );
       setUploadedUrl(url);
-      setFile(null);
       toast(`${slot.name} actualizado`);
+      return true;
     } catch (error) {
       console.error(`Error al subir el ${slot.name}:`, error);
       toast(`No se pudo subir el ${slot.name}`, "error");
+      return false;
+    }
+  };
+
+  const handleUpload = async () => {
+    if (!file) return;
+    setUploading(true);
+    if (await publish(file)) setFile(null);
+    setUploading(false);
+  };
+
+  // Arma el PDF ATS en el navegador con los datos de src/content/cvDefault.js.
+  // La librería se descarga solo al pulsar el botón (import dinámico).
+  const handleGenerate = async () => {
+    setGenerating(true);
+    try {
+      const [{ pdf }, { default: CvDocument }] = await Promise.all([
+        import("@react-pdf/renderer"),
+        import("./CvDocument"),
+      ]);
+      const blob = await pdf(<CvDocument lang={slot.lang} />).toBlob();
+      await publish(blob);
+    } catch (error) {
+      console.error(`Error al generar el ${slot.name}:`, error);
+      toast(`No se pudo generar el ${slot.name}`, "error");
     } finally {
-      setUploading(false);
+      setGenerating(false);
     }
   };
 
@@ -95,6 +120,10 @@ function CvSlot({ slot, currentUrl }) {
         <Button onClick={handleUpload} disabled={!file || uploading}>
           <LuUpload aria-hidden="true" className="size-4" />
           {uploading ? "Subiendo…" : "Subir PDF"}
+        </Button>
+        <Button variant="secondary" onClick={handleGenerate} disabled={generating || uploading}>
+          <LuFileText aria-hidden="true" className="size-4" />
+          {generating ? "Generando…" : "Generar PDF ATS"}
         </Button>
       </div>
     </div>
