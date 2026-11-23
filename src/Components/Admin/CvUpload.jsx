@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
 import { doc, setDoc } from "firebase/firestore/lite";
-import { LuFileText, LuUpload } from "react-icons/lu";
+import { LuFileText } from "react-icons/lu";
 import { db } from "../Firebase/Firebase";
 import { storage } from "../Firebase/storage";
 import { useCvUrls } from "../../hooks/useCvUrl";
+import { loadCvData } from "../../content/cvStore";
 import { useToast } from "./feedback";
-import { Button, Card } from "./ui";
+import { Button, Plegable } from "./ui";
 
 // Los dos CV. El botón "Descargar CV" del sitio baja el del idioma de la
 // página (config/cv: url y urlEn). Cada archivo tiene su regla en storage.rules.
@@ -22,7 +23,7 @@ const SLOTS = [
   {
     lang: "en",
     title: "CV en inglés (resume)",
-    hint: "Mientras no lo subas, en inglés se descarga el de español.",
+    hint: "Mientras no lo generes, en inglés se descarga el de español.",
     file: "RESUME-HernandoRey.pdf",
     field: "urlEn",
     name: "RESUME",
@@ -34,17 +35,16 @@ const viewClass =
 
 function CvSlot({ slot, currentUrl }) {
   const [uploadedUrl, setUploadedUrl] = useState("");
-  const [file, setFile] = useState(null);
-  const [uploading, setUploading] = useState(false);
+  const [generating, setGenerating] = useState(false);
   const toast = useToast();
   const cvUrl = uploadedUrl || currentUrl;
 
-  const handleUpload = async () => {
-    if (!file) return;
-    setUploading(true);
+  // Sube el PDF recién generado a la ranura de este idioma, guarda su enlace
+  // en config/cv y avisa. El aviso sale cuando termina todo el proceso.
+  const publish = async (pdfFile) => {
     try {
       const cvRef = ref(storage, slot.file);
-      await uploadBytes(cvRef, file, {
+      await uploadBytes(cvRef, pdfFile, {
         contentType: "application/pdf",
         contentDisposition: `attachment; filename=${slot.file}`,
       });
@@ -56,13 +56,33 @@ function CvSlot({ slot, currentUrl }) {
         { merge: true }
       );
       setUploadedUrl(url);
-      setFile(null);
       toast(`${slot.name} actualizado`);
+      return true;
     } catch (error) {
       console.error(`Error al subir el ${slot.name}:`, error);
       toast(`No se pudo subir el ${slot.name}`, "error");
+      return false;
+    }
+  };
+
+  // Arma el PDF ATS en el navegador con los datos del CV guardados desde
+  // este panel (config/cvData). La librería se descarga solo
+  // al pulsar el botón (import dinámico).
+  const handleGenerate = async () => {
+    setGenerating(true);
+    try {
+      const [{ pdf }, { default: CvDocument }, data] = await Promise.all([
+        import("@react-pdf/renderer"),
+        import("./CvDocument"),
+        loadCvData(true),
+      ]);
+      const blob = await pdf(<CvDocument lang={slot.lang} data={data} />).toBlob();
+      await publish(blob);
+    } catch (error) {
+      console.error(`Error al generar el ${slot.name}:`, error);
+      toast(`No se pudo generar el ${slot.name}`, "error");
     } finally {
-      setUploading(false);
+      setGenerating(false);
     }
   };
 
@@ -71,31 +91,22 @@ function CvSlot({ slot, currentUrl }) {
       <h3 className={`font-black ${slot.hint ? "" : "mb-3"}`}>{slot.title}</h3>
       {slot.hint && <p className="mb-3 text-sm text-muted dark:text-muted-dark">{slot.hint}</p>}
       <div className="flex flex-wrap items-center gap-3">
+        <Button onClick={handleGenerate} disabled={generating}>
+          <LuFileText aria-hidden="true" className="size-4" />
+          {generating ? "Generando…" : "Generar PDF ATS"}
+        </Button>
         {/* Mismo botón en los dos; si ese CV aún no existe, avisa en vez de abrir. */}
         {cvUrl ? (
           <a href={cvUrl} target="_blank" rel="noopener noreferrer" className={viewClass}>
             <LuFileText aria-hidden="true" className="size-4" />
-            Ver actual
+            Ver PDF publicado
           </a>
         ) : (
           <button type="button" onClick={() => toast(`No hay ${slot.name} cargado`, "error")} className={viewClass}>
             <LuFileText aria-hidden="true" className="size-4" />
-            Ver actual
+            Ver PDF publicado
           </button>
         )}
-        <label className="text-sm font-bold">
-          <span className="sr-only">Elegir PDF: {slot.title}</span>
-          <input
-            type="file"
-            accept="application/pdf"
-            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-            className="text-sm file:mr-3 file:h-10 file:cursor-pointer file:rounded-lg file:border-0 file:bg-chip file:px-4 file:font-bold dark:file:bg-chip-dark"
-          />
-        </label>
-        <Button onClick={handleUpload} disabled={!file || uploading}>
-          <LuUpload aria-hidden="true" className="size-4" />
-          {uploading ? "Subiendo…" : "Subir PDF"}
-        </Button>
       </div>
     </div>
   );
@@ -105,13 +116,12 @@ export default function CvUpload() {
   const urls = useCvUrls();
 
   return (
-    <Card>
-      <h2 className="mb-4 text-xl font-black">CV Hernando Rey</h2>
+    <Plegable title="CV Hernando Rey">
       <div className="grid gap-6">
         {SLOTS.map((slot) => (
           <CvSlot key={slot.lang} slot={slot} currentUrl={urls[slot.lang]} />
         ))}
       </div>
-    </Card>
+    </Plegable>
   );
 }

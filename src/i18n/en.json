@@ -54,19 +54,7 @@
     "close": "Close"
   },
   "landing": {
-    "hello": "Hi, I'm",
-    "role": "Full Stack Developer",
-    "tagline": "Electronics engineer · React, Node.js & Firebase · IoT with ESP32",
-    "available": "Available · remote, Barranquilla or relocation",
     "contact": "Email me",
-    "what": "<b>I build web apps and IoT systems</b> that real people use every day.",
-    "production": "Three of them are in production: the online store and quoting system for <b>Ferrequipos De La Costa</b>, the projection screen for <b>VoxDei</b>, and the <b>Alarma ITX</b> sensors, which send a Telegram alert when equipment goes out of range.",
-    "stats": [
-      { "value": "3", "label": "production apps with clients" },
-      { "value": "8", "label": "ESP32 sensors with custom firmware" },
-      { "value": "1", "label": "public demo, no sign-up" }
-    ],
-    "hobbies": "Coffee addict ☕, fitness lover 🏋🏻💪, die-hard movie buff 🎬🍿 and home automation enthusiast 🏠.",
     "projects": "See projects",
     "cv": "Download resume"
   },
@@ -115,22 +103,7 @@
       { "text": "CV", "mostrarEn": "solo-pantalla" }
     ],
     "experience": "Experience",
-    "jobs": [
-      {
-        "when": "2024 – present",
-        "role": "Freelance Full Stack Developer",
-        "items": [
-          "<b>Ferrequipos De La Costa:</b> online store, kiosk mode, quotes, billing statements and accounts receivable; Cloud Functions and tests with Vitest.",
-          "<b>VoxDei:</b> church projection system with a control panel and role-based user permissions.",
-          "<b>Alarma ITX:</b> 8 ESP32 sensors with custom firmware, real-time charts and Telegram alerts."
-        ]
-      }
-    ],
     "education": "Education",
-    "studies": [
-      { "title": "Full Stack Web Development Bootcamp · Henry", "detail": "2023" },
-      { "title": "Electronics Engineering", "detail": "Politécnico de la Costa Atlántica · 2015" }
-    ],
     "tech": "Technologies",
     "daily": "Daily stack",
     "dailyNote": "You'll see them in my projects.",

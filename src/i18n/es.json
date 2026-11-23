@@ -43,19 +43,7 @@
     "switch": "Read in English"
   },
   "landing": {
-    "hello": "Hola, soy",
-    "role": "Desarrollador Full Stack",
-    "tagline": "Ingeniero electrónico · React, Node.js y Firebase · IoT con ESP32",
-    "available": "Disponible · remoto, Barranquilla o reubicación",
     "contact": "Escríbeme",
-    "what": "<b>Hago aplicaciones web y sistemas IoT</b> que usan personas reales todos los días.",
-    "production": "Tres de ellas están en producción: la tienda y el sistema de cotizaciones de <b>Ferrequipos De La Costa</b>, la pantalla de proyección de <b>VoxDei</b> y los sensores de <b>Alarma ITX</b>, que avisan por Telegram cuando un equipo se sale de rango.",
-    "stats": [
-      { "value": "3", "label": "apps en producción con clientes" },
-      { "value": "8", "label": "sensores ESP32 con firmware propio" },
-      { "value": "1", "label": "demo pública sin registro" }
-    ],
-    "hobbies": "Adicto al café ☕, amante del ejercicio 🏋🏻💪, cinéfilo empedernido 🎬🍿 y entusiasta de la domótica 🏠.",
     "projects": "Ver proyectos",
     "cv": "Descargar CV"
   },
@@ -103,22 +91,7 @@
       { "text": "CV", "mostrarEn": "solo-pantalla" }
     ],
     "experience": "Experiencia",
-    "jobs": [
-      {
-        "when": "2024 – hoy",
-        "role": "Desarrollador Full Stack freelance",
-        "items": [
-          "<b>Ferrequipos De La Costa:</b> tienda, modo kiosco, cotizaciones, cuentas de cobro y cartera; Cloud Functions y pruebas con Vitest.",
-          "<b>VoxDei:</b> sistema de proyección para iglesias con panel de control y usuarios con permisos.",
-          "<b>Alarma ITX:</b> 8 sensores ESP32 con firmware propio, gráficas en tiempo real y alertas por Telegram."
-        ]
-      }
-    ],
     "education": "Educación",
-    "studies": [
-      { "title": "Bootcamp de Desarrollo Web Full Stack · Henry", "detail": "2023" },
-      { "title": "Ingeniería Electrónica", "detail": "Politécnico de la Costa Atlántica · 2015" }
-    ],
     "tech": "Tecnologías",
     "daily": "Uso a diario",
     "dailyNote": "Las verás en mis proyectos.",
