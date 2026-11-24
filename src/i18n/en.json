@@ -91,16 +91,13 @@
     "cvTitle": "Here's my resume!",
     "who": "Who I am",
     "profile": [
-      { "text": "Hernando Alberto Rey Jiménez", "mostrarEn": "ambos" },
-      { "text": "a.k.a. Hrking31", "mostrarEn": "ambos" },
-      { "text": "Barranquilla, Colombia", "mostrarEn": "ambos" },
-      { "label": "English", "text": "A2 (basic)", "mostrarEn": "ambos" },
-      { "label": "Available", "text": "remote, on-site in Barranquilla, or relocation", "mostrarEn": "ambos" },
-      { "text": "Father of two princesses 👑✨💖", "mostrarEn": "ambos" },
-      { "text": "hrking31@gmail.com", "mostrarEn": "solo-imprimir" },
-      { "text": "+57 302 844 6805", "mostrarEn": "solo-imprimir" },
-      { "text": "https://hernandorey-31.web.app/en", "mostrarEn": "solo-imprimir" },
-      { "text": "CV", "mostrarEn": "solo-pantalla" }
+      { "text": "Hernando Alberto Rey Jiménez" },
+      { "text": "a.k.a. Hrking31" },
+      { "text": "Barranquilla, Colombia" },
+      { "label": "English", "text": "A2 (basic)" },
+      { "label": "Available", "text": "remote, on-site in Barranquilla, or relocation" },
+      { "text": "Father of two princesses 👑✨💖" },
+      { "text": "CV" }
     ],
     "experience": "Experience",
     "education": "Education",

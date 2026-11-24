@@ -71,7 +71,7 @@ export default function ProjectsSection() {
 
   return (
     <>
-      <div ref={rootRef} className="flex flex-col gap-12 lg:gap-16 print:hidden">
+      <div ref={rootRef} className="flex flex-col gap-12 lg:gap-16">
         {categories.length > 1 && (
           <div
             role="group"
@@ -127,52 +127,6 @@ export default function ProjectsSection() {
           </div>
         )}
       </div>
-
-      <PrintList projects={shown} />
     </>
-  );
-}
-
-// En el CV impreso los proyectos van en lista, como en la versión anterior:
-// logo, título y descripción, separados por una línea. Cada fila enlaza a la
-// página del proyecto.
-function PrintList({ projects }) {
-  return (
-    <ul className="mx-auto hidden w-[90%] min-[900px]:w-[88%] print:mb-12 print:block">
-      {projects.map((project) => {
-        const external = project.demoUrl && !project.demoUrl.startsWith("/");
-        return (
-          <li key={project.id} className="break-inside-avoid border-b border-black/12">
-            <a
-              href={project.demoUrl || undefined}
-              {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-              className="flex gap-9 py-2"
-            >
-              <span className="shrink-0 pt-1 pl-4">
-                {project.logo ? (
-                  <img
-                    src={project.logo}
-                    alt=""
-                    className="size-[45px] rounded-full object-cover min-[900px]:size-[55px]"
-                  />
-                ) : (
-                  <span className="flex size-[45px] items-center justify-center rounded-full bg-[#bdbdbd] text-xl text-white min-[900px]:size-[55px]">
-                    {project.title.charAt(0)}
-                  </span>
-                )}
-              </span>
-              <span className="flex flex-col text-left">
-                <span className="text-base font-bold">{project.title}</span>
-                {project.description && (
-                  <span className="text-justify text-sm break-words hyphens-auto text-black/60">
-                    {project.description}
-                  </span>
-                )}
-              </span>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
   );
 }

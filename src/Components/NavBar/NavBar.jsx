@@ -53,10 +53,10 @@ export default function NavBar() {
     <>
       {/* En móvil, idioma y tema van arriba de la página (se van al bajar) y la
           barra de abajo queda solo con el menú, que así cabe holgado. */}
-      <Controls className="absolute top-3 right-3 z-[999] flex min-[993px]:hidden print:hidden" />
+      <Controls className="absolute top-3 right-3 z-[999] flex min-[993px]:hidden" />
 
       {/* En móvil la barra va abajo, al alcance del pulgar; en escritorio, arriba. */}
-      <header className="fixed inset-x-0 bottom-0 z-[1000] border-t border-line bg-surface/90 backdrop-blur dark:border-line-dark dark:bg-surface-dark/90 min-[993px]:top-0 min-[993px]:bottom-auto min-[993px]:border-t-0 min-[993px]:border-b print:hidden">
+      <header className="fixed inset-x-0 bottom-0 z-[1000] border-t border-line bg-surface/90 backdrop-blur dark:border-line-dark dark:bg-surface-dark/90 min-[993px]:top-0 min-[993px]:bottom-auto min-[993px]:border-t-0 min-[993px]:border-b">
         <div className="relative flex h-16 items-center justify-between px-3">
           <NavLink
             to={to("/")}

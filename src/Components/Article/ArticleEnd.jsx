@@ -52,7 +52,7 @@ export default function ArticleEnd({ slug }) {
   };
 
   return (
-    <section className="mt-12 grid gap-4.5 min-[800px]:grid-cols-2 print:hidden">
+    <section className="mt-12 grid gap-4.5 min-[800px]:grid-cols-2">
       <Box eyebrow={t("post.helped")} title={t("post.write")}>
         <p className="font-semibold text-muted dark:text-muted-dark">{t("post.writeText")}</p>
         <p className="font-extrabold select-all">{EMAIL}</p>

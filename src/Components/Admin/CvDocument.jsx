@@ -30,7 +30,6 @@ const s = StyleSheet.create({
   h2: {
     fontFamily: "Helvetica-Bold",
     fontSize: 9,
-    letterSpacing: 1.3,
     color: ACCENT,
     marginBottom: 5,
     paddingBottom: 3,

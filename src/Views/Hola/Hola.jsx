@@ -4,7 +4,6 @@ import RevealText from "../../Components/RevealText/RevealText";
 import Profile from "../../Components/Profile/Profile";
 import SocialMedia from "../../Components/SocialMedia/SocialMedia";
 import TechCarousel from "../../Components/TechCarousel/TechCarousel";
-import ProjectsSection from "../../Components/Projects/ProjectsSection";
 import {
   Page,
   Section,
@@ -37,7 +36,7 @@ function Achievement({ text }) {
   );
 }
 
-// Página "Sobre mí" (/sobre-mi). Ctrl+P aquí imprime el CV completo.
+// Página "Sobre mí" (/sobre-mi).
 export default function Hola() {
   const { t } = useTranslation();
   const { to } = useLang();
@@ -65,7 +64,7 @@ export default function Hola() {
         <p className={bodyText}>
           <Trans i18nKey="about.body" components={bold} />
         </p>
-        <div className="flex flex-wrap gap-3 print:hidden">
+        <div className="flex flex-wrap gap-3">
           <Link to={to("/proyectos")} className={buttonPrimary}>
             {t("about.projects")}
           </Link>
@@ -89,7 +88,7 @@ export default function Hola() {
         <BigTitle>
           <RevealText>{t("about.who")}</RevealText>
         </BigTitle>
-        <div className="mt-4 mb-8 min-[900px]:mt-8 min-[900px]:mb-12 print:mt-4 print:mb-8">
+        <div className="mt-4 mb-8 min-[900px]:mt-8 min-[900px]:mb-12">
           <Profile />
         </div>
       </Section>
@@ -99,8 +98,7 @@ export default function Hola() {
       {/* Las secciones salen solo si hay datos (llegan de Firestore). */}
       {jobs.length > 0 && (
       <>
-      {/* break-inside-avoid: al imprimir, el título no queda solo al final de una hoja. */}
-      <Section className="mb-8 min-[900px]:mb-12 print:break-inside-avoid">
+      <Section className="mb-8 min-[900px]:mb-12">
         <SubTitle className="mb-6">
           <RevealText>{t("about.experience")}</RevealText>
         </SubTitle>
@@ -132,7 +130,7 @@ export default function Hola() {
 
       {studies.length > 0 && (
       <>
-      <Section className="mb-8 min-[900px]:mb-12 print:break-inside-avoid">
+      <Section className="mb-8 min-[900px]:mb-12">
         <SubTitle className="mb-5">
           <RevealText>{t("about.education")}</RevealText>
         </SubTitle>
@@ -152,19 +150,11 @@ export default function Hola() {
       </>
       )}
 
-      <Section className="mb-4 min-[900px]:mb-6 print:break-inside-avoid">
+      <Section className="mb-4 min-[900px]:mb-6">
         <SubTitle className="mb-5">
           <RevealText>{t("about.tech")}</RevealText>
         </SubTitle>
         <TechCarousel />
-      </Section>
-
-      {/* En pantalla los proyectos viven en /proyectos; aquí quedan solo para
-          el CV impreso (Ctrl+P), que los muestra en lista. */}
-      <Section className="hidden print:block print:pt-8">
-        <BigTitle>{t("projects.title")}</BigTitle>
-        <SubTitle className="mt-6 mb-5">{t("nav.proyectos")}</SubTitle>
-        <ProjectsSection />
       </Section>
 
       <Divider className="mt-8 mb-11 min-[900px]:mb-15" />

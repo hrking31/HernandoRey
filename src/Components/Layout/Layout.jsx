@@ -15,7 +15,7 @@ export const leadText =
 export function Page({ className = "", children }) {
   return (
     <div
-      className={`overflow-x-clip text-ink dark:text-ink-dark pt-16 min-[900px]:pt-36 print:pt-16 ${className}`}
+      className={`overflow-x-clip text-ink dark:text-ink-dark pt-16 min-[900px]:pt-36 ${className}`}
     >
       {children}
     </div>
@@ -57,7 +57,7 @@ export function SubTitle({ as: Tag = "h3", className = "", children }) {
 
 export function Divider({ className = "" }) {
   return (
-    <Section as="div" className={`print:hidden ${className}`}>
+    <Section as="div" className={className}>
       <hr className="m-0 border-0 border-t-[2.5px] border-line dark:border-line-dark" />
     </Section>
   );

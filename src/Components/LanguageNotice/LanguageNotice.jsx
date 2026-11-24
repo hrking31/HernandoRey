@@ -34,7 +34,7 @@ export default function LanguageNotice() {
     <aside
       lang="en"
       aria-label={en("notice.label")}
-      className="fixed inset-x-3 bottom-20 z-[1000] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-line bg-card p-3 pl-4 shadow-xl shadow-black/15 dark:border-line-dark dark:bg-card-dark min-[993px]:top-20 min-[993px]:right-4 min-[993px]:bottom-auto min-[993px]:left-auto min-[993px]:mx-0 print:hidden"
+      className="fixed inset-x-3 bottom-20 z-[1000] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-line bg-card p-3 pl-4 shadow-xl shadow-black/15 dark:border-line-dark dark:bg-card-dark min-[993px]:top-20 min-[993px]:right-4 min-[993px]:bottom-auto min-[993px]:left-auto min-[993px]:mx-0"
     >
       <p className="flex-1 text-sm leading-snug font-semibold">{en("notice.text")}</p>
       <Link

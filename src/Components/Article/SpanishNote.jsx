@@ -11,7 +11,7 @@ export default function SpanishNote({ className = "" }) {
 
   return (
     <p
-      className={`flex items-start gap-2.5 rounded-xl border border-line bg-card px-4 py-3 text-[15px] font-semibold dark:border-line-dark dark:bg-card-dark print:hidden ${className}`}
+      className={`flex items-start gap-2.5 rounded-xl border border-line bg-card px-4 py-3 text-[15px] font-semibold dark:border-line-dark dark:bg-card-dark ${className}`}
     >
       <LuLanguages aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-brand-strong dark:text-brand" />
       {t("blog.spanish")}

@@ -15,7 +15,7 @@ Mi sitio personal: portafolio de proyectos, CV y un blog que escribo en **Obsidi
 - **Portafolio** con proyectos destacados, filtros por categoría y enlaces a demo, código y artículos relacionados.
 - **Blog sin CMS:** los artículos se escriben en Obsidian y `npm run blog` los convierte a páginas web.
 - **Panel de administración** con Firebase Auth para editar proyectos, subir capturas y logos, y actualizar el CV sin tocar código.
-- **CV imprimible:** la página *Hola* tiene estilos de impresión propios.
+- **CV en PDF para ATS:** se genera en el navegador desde el panel (una columna, texto seleccionable) y se publica para descargarlo.
 - **PWA** instalable, modo claro y oscuro (respeta la preferencia del sistema) y diseño adaptable.
 - **Vista previa al compartir** en LinkedIn y WhatsApp (Open Graph).
 - **Animaciones al hacer scroll** sin librerías: IntersectionObserver, View Transitions y CSS, respetando *reducir movimiento*.

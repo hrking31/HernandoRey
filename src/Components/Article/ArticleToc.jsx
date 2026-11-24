@@ -12,7 +12,7 @@ export default function ArticleToc({ headings }) {
   return (
     <details
       open={wide}
-      className="rounded-[14px] border border-line bg-card px-4 py-3.5 dark:border-line-dark dark:bg-card-dark min-[1100px]:sticky min-[1100px]:top-24 min-[1100px]:order-2 print:hidden"
+      className="rounded-[14px] border border-line bg-card px-4 py-3.5 dark:border-line-dark dark:bg-card-dark min-[1100px]:sticky min-[1100px]:top-24 min-[1100px]:order-2"
     >
       <summary className="cursor-pointer font-extrabold">{t("post.toc")}</summary>
       <ol className="mt-2.5 grid list-decimal gap-1.5 pl-5 text-sm font-semibold">
