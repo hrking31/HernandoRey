@@ -13,12 +13,12 @@ const RULE = "#dcdad5";
 
 const s = StyleSheet.create({
   page: {
-    paddingTop: 37,
-    paddingBottom: 37,
+    paddingTop: 30,
+    paddingBottom: 30,
     paddingHorizontal: 42,
     fontFamily: "Helvetica",
     fontSize: 10,
-    lineHeight: 1.4,
+    lineHeight: 1.36,
     color: FG,
   },
   header: { paddingBottom: 8, borderBottomWidth: 2.5, borderBottomColor: ACCENT },
@@ -26,7 +26,7 @@ const s = StyleSheet.create({
   role: { fontSize: 12, color: ACCENT, marginTop: 3 },
   contact: { flexDirection: "row", flexWrap: "wrap", marginTop: 6, fontSize: 9, color: MUTED },
   contactItem: { marginRight: 12 },
-  section: { marginTop: 13 },
+  section: { marginTop: 11 },
   h2: {
     fontFamily: "Helvetica-Bold",
     fontSize: 9,
