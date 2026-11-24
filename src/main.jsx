@@ -4,6 +4,9 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import ThemeProviderWrapper from "./Theme/ThemeContext.jsx";
 import "./i18n";
+// Raleway se sirve desde el propio sitio (antes venía de Google Fonts).
+import "@fontsource-variable/raleway/wght.css";
+import "@fontsource-variable/raleway/wght-italic.css";
 import "./index.css";
 import { registerSW } from "virtual:pwa-register";
 

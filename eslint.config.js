@@ -4,9 +4,9 @@ import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 
-// Mismas reglas que tenía .eslintrc.cjs con ESLint 8. De eslint-plugin-react-hooks
-// se activan solo las dos reglas clásicas: su configuración "recommended" (v7)
-// agrega las del React Compiler, que este proyecto no usa.
+// De eslint-plugin-react-hooks se activan solo las dos reglas clásicas: su
+// configuración "recommended" (v7) agrega las del React Compiler, que este
+// proyecto no usa.
 export default [
   js.configs.recommended,
   react.configs.flat.recommended,

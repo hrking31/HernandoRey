@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import ReyPerfil from "../../assets/ReyPerfil.jpg";
+import ReyPerfil from "../../assets/ReyPerfil.webp";
 import useCvUrl from "../../hooks/useCvUrl";
 
 function ItemContent({ label, text, cvUrl, t }) {

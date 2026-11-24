@@ -1,4 +1,4 @@
-import ReyPerfil from "../../assets/ReyPerfil.jpg";
+import ReyPerfil from "../../assets/ReyPerfil.webp";
 import Logo from "../../assets/leon-icono.svg";
 import "./AnimatedLogo.css";
 
