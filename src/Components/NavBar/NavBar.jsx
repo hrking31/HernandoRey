@@ -62,8 +62,9 @@ export default function NavBar() {
       <Controls className="absolute top-3 right-3 z-[999] flex min-[993px]:hidden" />
 
       {/* En móvil la barra va abajo, al alcance del pulgar; en escritorio, arriba. */}
-      <header className="fixed inset-x-0 bottom-0 z-[1000] border-t border-line bg-surface/90 backdrop-blur dark:border-line-dark dark:bg-surface-dark/90 min-[993px]:top-0 min-[993px]:bottom-auto min-[993px]:border-t-0 min-[993px]:border-b">
-        <div className="relative flex h-16 items-center justify-between px-3">
+      {/* El margen inferior (env) deja libre la raya de gestos de los celulares modernos. */}
+      <header className="fixed inset-x-0 bottom-0 z-[1000] border-t border-line bg-surface/90 pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] backdrop-blur dark:border-line-dark dark:bg-surface-dark/90 min-[993px]:top-0 min-[993px]:bottom-auto min-[993px]:border-t-0 min-[993px]:border-b min-[993px]:pb-0">
+        <div className="relative flex h-[52px] items-center justify-between px-3 min-[993px]:h-16">
           <NavLink
             to={to("/")}
             end
@@ -71,7 +72,7 @@ export default function NavBar() {
             onClick={handleLogoClick}
             className="flex items-center gap-1 [@media(hover:hover)]:hover:animate-pulse-scale"
           >
-            <img src={LogoRey} alt="" className="h-10 w-auto min-[993px]:h-12" />
+            <img src={LogoRey} alt="" className="h-[34px] w-auto min-[993px]:h-12" />
             <span className="hidden text-4xl font-black text-ink dark:text-ink-dark min-[993px]:inline">
               HernandoRey
             </span>

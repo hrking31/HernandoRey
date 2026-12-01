@@ -33,6 +33,29 @@
 
   --animate-pulse-scale: pulse-scale 2s ease-in-out infinite;
   --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 40s linear infinite;
+  --animate-encender: encender 4s ease-in-out infinite;
+
+  @keyframes marquee-reverse {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes encender {
+    0%,
+    100% {
+      opacity: 0.45;
+      box-shadow: 0 0 0 transparent;
+    }
+    50% {
+      opacity: 1;
+      box-shadow: 0 0 14px var(--color-brand);
+    }
+  }
   --animate-wave: wave 2.5s ease-in-out infinite;
 
   @keyframes pulse-scale {
@@ -85,6 +108,9 @@
     color-scheme: dark;
   }
   body {
+    /* Con viewport-fit=cover la página llega hasta el borde: en horizontal, la
+       muesca del celular no debe tapar el contenido. */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
     background-color: var(--color-surface);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
