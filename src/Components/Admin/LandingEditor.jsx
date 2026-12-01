@@ -3,7 +3,7 @@ import { LuPlus, LuTrash2 } from "react-icons/lu";
 import { emptyLanding, loadLanding, saveLanding } from "../../content/landingStore";
 import { useToast } from "./feedback";
 import useWarnBeforeLeave from "../../hooks/useWarnBeforeLeave";
-import { Button, Card, Field, Input, Plegable, SaveButton, TextArea } from "./ui";
+import { Button, Card, Field, Grupo, Input, Plegable, SaveButton, TextArea } from "./ui";
 
 // Editor de los textos de la vista inicial. Lo que se guarda aquí
 // (config/landing) lo lee la portada. En los textos largos, **así** es negrita.
@@ -68,7 +68,7 @@ export default function LandingEditor() {
   };
 
   return (
-    <Plegable title="Página de inicio" dirty={dirty}>
+    <Plegable title="Página de inicio" en={["web"]} dirty={dirty}>
       <p className="mb-4 text-sm text-muted dark:text-muted-dark">
         Los textos de la portada. Para poner algo en negrita, escríbelo entre dobles asteriscos: **así**.
       </p>
@@ -87,30 +87,34 @@ export default function LandingEditor() {
         ))}
       </div>
 
-      <div className="grid gap-5">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Saludo" hint="Va encima de tu nombre">
-            <Input value={L.hello} onChange={(e) => setL({ hello: e.target.value })} />
+      <div className="grid gap-3">
+        <Grupo title="Encabezado">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Saludo" hint="Va encima de tu nombre">
+              <Input value={L.hello} onChange={(e) => setL({ hello: e.target.value })} />
+            </Field>
+            <Field label="Rol">
+              <Input value={L.role} onChange={(e) => setL({ role: e.target.value })} />
+            </Field>
+          </div>
+          <Field label="Línea bajo el rol">
+            <Input value={L.tagline} onChange={(e) => setL({ tagline: e.target.value })} />
           </Field>
-          <Field label="Rol">
-            <Input value={L.role} onChange={(e) => setL({ role: e.target.value })} />
+          <Field label="Disponibilidad" hint="El aviso verde que abre el correo">
+            <Input value={L.available} onChange={(e) => setL({ available: e.target.value })} />
           </Field>
-        </div>
-        <Field label="Línea bajo el rol">
-          <Input value={L.tagline} onChange={(e) => setL({ tagline: e.target.value })} />
-        </Field>
-        <Field label="Disponibilidad" hint="El aviso verde que abre el correo">
-          <Input value={L.available} onChange={(e) => setL({ available: e.target.value })} />
-        </Field>
-        <Field label="Primer párrafo">
-          <TextArea rows={3} value={L.what} onChange={(e) => setL({ what: e.target.value })} />
-        </Field>
-        <Field label="Segundo párrafo (proyectos en producción)">
-          <TextArea rows={5} value={L.production} onChange={(e) => setL({ production: e.target.value })} />
-        </Field>
+        </Grupo>
 
-        <fieldset className="grid gap-4 rounded-xl border border-line p-4 dark:border-line-dark">
-          <legend className="px-2 text-sm font-black">Cifras</legend>
+        <Grupo title="Párrafos">
+          <Field label="Primer párrafo">
+            <TextArea rows={3} value={L.what} onChange={(e) => setL({ what: e.target.value })} />
+          </Field>
+          <Field label="Segundo párrafo (proyectos en producción)">
+            <TextArea rows={5} value={L.production} onChange={(e) => setL({ production: e.target.value })} />
+          </Field>
+        </Grupo>
+
+        <Grupo title="Cifras">
           {L.stats.map((stat, i) => (
             <div key={i} className="grid gap-3 sm:grid-cols-[8rem_1fr_auto] sm:items-end">
               <Field label="Valor">
@@ -134,11 +138,13 @@ export default function LandingEditor() {
               Agregar cifra
             </Button>
           </div>
-        </fieldset>
+        </Grupo>
 
-        <Field label="Línea final (aficiones)">
-          <TextArea rows={2} value={L.hobbies} onChange={(e) => setL({ hobbies: e.target.value })} />
-        </Field>
+        <Grupo title="Línea final">
+          <Field label="Línea final (aficiones)">
+            <TextArea rows={2} value={L.hobbies} onChange={(e) => setL({ hobbies: e.target.value })} />
+          </Field>
+        </Grupo>
       </div>
 
       <div className="mt-6">

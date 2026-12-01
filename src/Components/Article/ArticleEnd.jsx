@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { buttonPrimary, buttonSecondary } from "../Layout/Layout";
 import { EMAIL, LINKEDIN } from "../SocialMedia/SocialMedia";
-import { inLang, loadProjects } from "../../utils/projects";
+import { inLang, loadProjects, readCachedProjects } from "../../utils/projects";
 import { useLang } from "../../i18n/lang";
 
 function Box({ eyebrow, title, children }) {
@@ -29,16 +29,18 @@ export default function ArticleEnd({ slug }) {
 
   useEffect(() => {
     let active = true;
+    const show = (list) => {
+      const match = list.find((p) =>
+        p.blogUrl.toLowerCase().replace(/\/+$/, "").endsWith(`/blog/${slug}`)
+      );
+      setFound(match ?? null);
+    };
+    // Primero la copia del navegador y luego lo último de Firestore.
+    show(readCachedProjects() ?? []);
     loadProjects()
-      .then((list) => {
-        if (!active) return;
-        const match = list.find((p) =>
-          p.blogUrl.toLowerCase().replace(/\/+$/, "").endsWith(`/blog/${slug}`)
-        );
-        setFound(match ?? null);
-      })
+      .then((list) => active && show(list))
       .catch(() => {
-        // Sin proyectos, el final muestra solo el contacto.
+        // Sin conexión queda la copia; si no hay, se muestra solo el contacto.
       });
     return () => {
       active = false;

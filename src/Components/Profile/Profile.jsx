@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import ReyPerfil from "../../assets/ReyPerfil.webp";
 import useCvUrl from "../../hooks/useCvUrl";
+import useCvData from "../../hooks/useCvData";
 
 function ItemContent({ label, text, cvUrl, t }) {
   if (text === "CV") {
@@ -27,15 +28,21 @@ function ItemContent({ label, text, cvUrl, t }) {
   return <span>{text}</span>;
 }
 
-// Los datos de la ficha están en es.json/en.json (about.profile).
+// Los datos de la ficha están en es.json/en.json (about.profile), salvo los
+// idiomas: la marca IDIOMAS se llena con los que se guardan desde el panel.
 export default function Profile() {
   const cvUrl = useCvUrl();
+  const { languages, ui } = useCvData();
   const { t } = useTranslation();
-  const items = t("about.profile", { returnObjects: true });
+  const items = t("about.profile", { returnObjects: true }).flatMap((item) => {
+    if (item.text !== "IDIOMAS") return [item];
+    // Sin idiomas guardados (o aún sin cargar), la línea no sale.
+    return languages.length > 0 ? [{ label: ui.languages, text: languages.join(" · ") }] : [];
+  });
 
   return (
-    // Medidas del diseño anterior: en columna hasta 763 px; luego foto y datos
-    // lado a lado, con la sangría que tenía la versión con MUI.
+    // En columna hasta 763 px; luego foto y datos lado a lado, con sangría
+    // que crece con el ancho de la pantalla.
     <div className="flex flex-col items-center gap-6 min-[763px]:flex-row min-[763px]:justify-between min-[900px]:justify-start min-[991px]:pl-[8.5vw] min-[1200px]:pl-[5.5vw]">
       <img
         src={ReyPerfil}

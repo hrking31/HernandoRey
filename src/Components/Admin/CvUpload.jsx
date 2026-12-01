@@ -6,6 +6,7 @@ import { db } from "../Firebase/Firebase";
 import { storage } from "../Firebase/storage";
 import { useCvUrls } from "../../hooks/useCvUrl";
 import { loadCvData } from "../../content/cvStore";
+import { loadTechs, skillLines } from "../../content/techStore";
 import { useToast } from "./feedback";
 import { Button, Plegable } from "./ui";
 
@@ -65,18 +66,20 @@ function CvSlot({ slot, currentUrl }) {
     }
   };
 
-  // Arma el PDF ATS en el navegador con los datos del CV guardados desde
-  // este panel (config/cvData). La librería se descarga solo
-  // al pulsar el botón (import dinámico).
+  // Arma el PDF ATS en el navegador con lo guardado desde este panel: datos del
+  // CV (config/cvData) y habilidades (config/tecnologias). La librería se
+  // descarga solo al pulsar el botón (import dinámico).
   const handleGenerate = async () => {
     setGenerating(true);
     try {
-      const [{ pdf }, { default: CvDocument }, data] = await Promise.all([
+      const [{ pdf }, { default: CvDocument }, data, techs] = await Promise.all([
         import("@react-pdf/renderer"),
         import("./CvDocument"),
         loadCvData(true),
+        loadTechs(true),
       ]);
-      const blob = await pdf(<CvDocument lang={slot.lang} data={data} />).toBlob();
+      const skills = skillLines(techs ?? [], slot.lang);
+      const blob = await pdf(<CvDocument lang={slot.lang} data={data} skills={skills} />).toBlob();
       await publish(blob);
     } catch (error) {
       console.error(`Error al generar el ${slot.name}:`, error);
@@ -116,7 +119,7 @@ export default function CvUpload() {
   const urls = useCvUrls();
 
   return (
-    <Plegable title="CV Hernando Rey">
+    <Plegable title="CV Hernando Rey" en={["pdf"]}>
       <div className="grid gap-6">
         {SLOTS.map((slot) => (
           <CvSlot key={slot.lang} slot={slot} currentUrl={urls[slot.lang]} />

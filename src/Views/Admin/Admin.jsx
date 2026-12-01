@@ -9,7 +9,8 @@ import CvEditor from "../../Components/Admin/CvEditor";
 import LandingEditor from "../../Components/Admin/LandingEditor";
 import ProjectsAdmin from "../../Components/Admin/ProjectsAdmin";
 import SeguridadMfa from "../../Components/Admin/SeguridadMfa";
-import { Button } from "../../Components/Admin/ui";
+import TechEditor from "../../Components/Admin/TechEditor";
+import { Acordeon, Button } from "../../Components/Admin/ui";
 
 export default function Admin() {
   const navigate = useNavigate();
@@ -33,11 +34,15 @@ export default function Admin() {
             </Button>
           </header>
 
-          <CvUpload />
-          <LandingEditor />
-          <CvEditor />
-          <ProjectsAdmin />
-          <SeguridadMfa />
+          {/* Solo una tarjeta abierta a la vez. */}
+          <Acordeon>
+            <CvUpload />
+            <LandingEditor />
+            <TechEditor />
+            <CvEditor />
+            <ProjectsAdmin />
+            <SeguridadMfa />
+          </Acordeon>
         </Section>
       </Page>
     </FeedbackProvider>

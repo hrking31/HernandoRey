@@ -18,6 +18,7 @@ import {
 } from "../../Components/Layout/Layout";
 import useCvUrl from "../../hooks/useCvUrl";
 import useCvData from "../../hooks/useCvData";
+import useTechs from "../../hooks/useTechs";
 import { useLang } from "../../i18n/lang";
 
 // Las partes en <b> de los textos (es.json) salen en negrita; <name>, en naranja.
@@ -42,6 +43,7 @@ export default function Hola() {
   const { to } = useLang();
   const cvUrl = useCvUrl();
   const { employmentHistory: jobs, education: studies } = useCvData();
+  const techs = useTechs();
 
   return (
     <Page>
@@ -150,14 +152,18 @@ export default function Hola() {
       </>
       )}
 
+      {techs.some((tech) => tech.page) && (
+      <>
       <Section className="mb-4 min-[900px]:mb-6">
         <SubTitle className="mb-5">
           <RevealText>{t("about.tech")}</RevealText>
         </SubTitle>
-        <TechCarousel />
+        <TechCarousel techs={techs} />
       </Section>
 
       <Divider className="mt-8 mb-11 min-[900px]:mb-15" />
+      </>
+      )}
       <SocialMedia />
     </Page>
   );

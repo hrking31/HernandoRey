@@ -42,9 +42,33 @@ export function inLang(project, lang) {
   };
 }
 
+// Última lista leída, guardada en el navegador: la próxima visita muestra los
+// proyectos al instante y luego se actualizan con los de Firestore. El número de
+// la clave se sube si cambia la forma de cada proyecto.
+const LS_KEY = "projectsData:1";
+
+export function readCachedProjects() {
+  try {
+    const list = JSON.parse(localStorage.getItem(LS_KEY));
+    return Array.isArray(list) ? list : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedProjects(list) {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(list));
+  } catch {
+    // Sin acceso a localStorage: simplemente no hay copia en el navegador.
+  }
+}
+
 // Todos los proyectos, en el orden elegido en el panel. Los usan la página de
 // proyectos y el final de cada artículo (proyecto relacionado).
 export async function loadProjects() {
   const snapshot = await getDocs(collection(db, "proyectos"));
-  return snapshot.docs.map(toProject).sort((a, b) => a.order - b.order);
+  const list = snapshot.docs.map(toProject).sort((a, b) => a.order - b.order);
+  writeCachedProjects(list);
+  return list;
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { inLang, loadProjects } from "../../utils/projects";
+import { inLang, loadProjects, readCachedProjects } from "../../utils/projects";
 import { useLang } from "../../i18n/lang";
 import useScrollReveal from "../../hooks/useScrollReveal";
 import { tilt, untilt } from "../../utils/tilt";
@@ -24,15 +24,17 @@ function Skeleton() {
 }
 
 export default function ProjectsSection() {
-  const [projects, setProjects] = useState([]);
-  const [status, setStatus] = useState("loading");
+  // Se parte de la última copia del navegador, si la hay.
+  const [cached] = useState(readCachedProjects);
+  const [projects, setProjects] = useState(cached ?? []);
+  const [status, setStatus] = useState(cached ? "ready" : "loading");
   const [filter, setFilter] = useState(ALL);
   const rootRef = useRef(null);
   const { t } = useTranslation();
   const { lang } = useLang();
 
   // Se vuelve a preparar cada vez que cambian las tarjetas visibles.
-  useScrollReveal(rootRef, [status, filter]);
+  useScrollReveal(rootRef, [status, filter, projects]);
 
   // Al filtrar, cada tarjeta se desliza a su nueva posición (View Transitions).
   const changeFilter = (category) => {
@@ -44,12 +46,14 @@ export default function ProjectsSection() {
   useEffect(() => {
     loadProjects()
       .then((list) => {
-        setProjects(list);
+        // Si no cambió nada, no se vuelve a pintar.
+        setProjects((prev) => (JSON.stringify(prev) === JSON.stringify(list) ? prev : list));
         setStatus("ready");
       })
       .catch((error) => {
         console.error("Error al obtener proyectos:", error);
-        setStatus("error");
+        // Con copia guardada se sigue mostrando esa.
+        setStatus((prev) => (prev === "ready" ? prev : "error"));
       });
   }, []);
 

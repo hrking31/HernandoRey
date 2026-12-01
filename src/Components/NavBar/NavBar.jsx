@@ -4,8 +4,14 @@ import { useTranslation } from "react-i18next";
 import LogoRey from "../../assets/leon-naranja.svg";
 import ThemeSwitcher from "../ThemeSwitcher/ThemeSwitcher";
 import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
-import { MenuNavBar } from "../../Data/Data";
 import { isSpanishOnly, useLang } from "../../i18n/lang";
+
+// key: texto del menú en es.json/en.json (nav.<key>).
+const MenuNavBar = [
+  { key: "proyectos", path: "/proyectos" },
+  { key: "sobre", path: "/sobre-mi" },
+  { key: "blog", path: "/blog" },
+];
 
 const linkClass = ({ isActive }) =>
   [

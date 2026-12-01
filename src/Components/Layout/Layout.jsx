@@ -1,8 +1,8 @@
 // Piezas de maquetación compartidas por las páginas públicas. Anchos y
-// tamaños de texto replican el tema anterior (MUI): 90% del ancho y 70% desde
-// 1200 px; títulos y texto que crecen con la pantalla, con cortes en 600 y 900 px.
+// tamaños de texto: 90% del ancho y 70% desde 1200 px; títulos y texto que
+// crecen con la pantalla, con cortes en 600 y 900 px.
 
-// Texto corrido (antes body2) y frase destacada en cursiva (antes body1).
+// Texto corrido y frase destacada en cursiva.
 export const bodyText =
   "text-[clamp(0.875rem,1rem+0.3vw,1.25rem)] leading-[1.6] font-medium";
 export const leadText =

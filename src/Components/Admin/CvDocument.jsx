@@ -63,7 +63,7 @@ function Lead({ text }) {
 const prettyPhone = (p) => p.replace(/^\+57(\d{3})(\d{3})(\d{4})$/, "+57 $1 $2 $3");
 const noProtocol = (url) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-export default function CvDocument({ lang = "es", data = emptyData }) {
+export default function CvDocument({ lang = "es", data = emptyData, skills = [] }) {
   const r = buildResume(data, lang);
   const fullName = `${r.firstName[0]}${r.firstName.slice(1).toLowerCase()} ${r.lastName[0]}${r.lastName
     .slice(1)
@@ -128,14 +128,17 @@ export default function CvDocument({ lang = "es", data = emptyData }) {
           ))}
         </View>
 
-        <View style={s.section} wrap={false}>
-          <Text style={s.h2}>{r.ui.skills.toUpperCase()}</Text>
-          {r.skills.map((line, i) => (
-            <View key={line} style={i ? s.tight : undefined}>
-              <Lead text={line} />
-            </View>
-          ))}
-        </View>
+        {/* Las habilidades salen de Tecnologías; sin ninguna, no hay sección. */}
+        {skills.length > 0 && (
+          <View style={s.section} wrap={false}>
+            <Text style={s.h2}>{r.ui.skills.toUpperCase()}</Text>
+            {skills.map((line, i) => (
+              <View key={line} style={i ? s.tight : undefined}>
+                <Lead text={line} />
+              </View>
+            ))}
+          </View>
+        )}
 
         <View style={s.section} wrap={false}>
           <Text style={s.h2}>{r.ui.projects.toUpperCase()}</Text>

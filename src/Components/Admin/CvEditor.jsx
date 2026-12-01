@@ -3,7 +3,7 @@ import { LuPlus, LuTrash2 } from "react-icons/lu";
 import { clone, loadCvData, saveCvData } from "../../content/cvStore";
 import { useToast } from "./feedback";
 import useWarnBeforeLeave from "../../hooks/useWarnBeforeLeave";
-import { Button, Card, Field, Input, Plegable, SaveButton, TextArea } from "./ui";
+import { Button, Card, Field, Grupo, Input, Plegable, SaveButton, TextArea } from "./ui";
 
 // Editor de los datos del CV. Lo que se guarda aquí (config/cvData) lo leen la
 // página Sobre mí y el botón "Generar PDF ATS": un solo lugar para los dos.
@@ -25,15 +25,6 @@ const BLANK_PROJECT = { name: "", description: "" };
 
 const toLines = (list) => list.join("\n");
 const fromLines = (text) => text.split("\n");
-
-function Group({ title, children }) {
-  return (
-    <fieldset className="grid gap-4 rounded-xl border border-line p-4 dark:border-line-dark">
-      <legend className="px-2 text-sm font-black">{title}</legend>
-      {children}
-    </fieldset>
-  );
-}
 
 // Lista de elementos con botones de quitar y agregar.
 function ItemList({ items, blank, addLabel, onChange, render }) {
@@ -115,12 +106,7 @@ export default function CvEditor() {
   };
 
   return (
-    <Plegable title="Datos del CV" dirty={dirty}>
-      <p className="mb-4 text-sm text-muted dark:text-muted-dark">
-        Los cambios se reflejarán en “Sobre mí” y en el PDF ATS. Guarda los cambios y vuelve a generar el PDF para
-        actualizarlo.
-      </p>
-
+    <Plegable title="Datos del CV" en={["web", "pdf"]} dirty={dirty}>
       <div role="tablist" aria-label="Idioma de los datos" className="mb-5 flex gap-2">
         {LANG_TABS.map((tab) => (
           <Button
@@ -136,7 +122,7 @@ export default function CvEditor() {
       </div>
 
       <div className="grid gap-5">
-        <Group title="Contacto (igual en los dos idiomas)">
+        <Grupo title="Contacto (igual en los dos idiomas)" en={["pdf"]}>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Ciudad">
               <Input value={data.common.city} onChange={(e) => setCommon({ city: e.target.value })} />
@@ -165,9 +151,9 @@ export default function CvEditor() {
               }
             />
           </Field>
-        </Group>
+        </Grupo>
 
-        <Group title={`Perfil (${lang === "es" ? "español" : "inglés"})`}>
+        <Grupo title="Perfil" en={["pdf"]}>
           <Field label="Cargo">
             <Input value={L.jobTitle} onChange={(e) => setL({ jobTitle: e.target.value })} />
           </Field>
@@ -178,9 +164,9 @@ export default function CvEditor() {
               onChange={(e) => setL({ professionalSummary: e.target.value })}
             />
           </Field>
-        </Group>
+        </Grupo>
 
-        <Group title="Experiencia">
+        <Grupo title="Experiencia" en={["web", "pdf"]}>
           <ItemList
             items={L.employmentHistory}
             blank={BLANK_JOB}
@@ -215,9 +201,9 @@ export default function CvEditor() {
               </>
             )}
           />
-        </Group>
+        </Grupo>
 
-        <Group title="Educación">
+        <Grupo title="Educación" en={["web", "pdf"]}>
           <ItemList
             items={L.education}
             blank={BLANK_STUDY}
@@ -240,16 +226,12 @@ export default function CvEditor() {
               </div>
             )}
           />
-        </Group>
+        </Grupo>
 
-        <Group title="Habilidades e idiomas">
-          <Field label="Habilidades" hint="Una por línea, con el formato Categoría: lista">
-            <TextArea
-              rows={6}
-              value={toLines(L.skills)}
-              onChange={(e) => setL({ skills: fromLines(e.target.value) })}
-            />
-          </Field>
+        <Grupo title="Idiomas" en={["web", "pdf"]}>
+          <p className="text-sm text-muted dark:text-muted-dark">
+            Las habilidades se editan en la tarjeta “Tecnologías o habilidades”.
+          </p>
           <Field label="Idiomas" hint="Uno por línea">
             <TextArea
               rows={3}
@@ -257,9 +239,9 @@ export default function CvEditor() {
               onChange={(e) => setL({ languages: fromLines(e.target.value) })}
             />
           </Field>
-        </Group>
+        </Grupo>
 
-        <Group title="Proyectos destacados">
+        <Grupo title="Proyectos destacados" en={["pdf"]}>
           <ItemList
             items={L.projects}
             blank={BLANK_PROJECT}
@@ -280,7 +262,7 @@ export default function CvEditor() {
               </>
             )}
           />
-        </Group>
+        </Grupo>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">

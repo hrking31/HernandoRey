@@ -5,7 +5,7 @@ import { db } from "../Components/Firebase/Firebase";
 // (config/landing), uno por idioma. En los textos largos, **así** es negrita.
 const landingRef = () => doc(db, "config", "landing");
 
-export const LANDING_LANGS = ["es", "en"];
+const LANDING_LANGS = ["es", "en"];
 const FIELDS = ["hello", "role", "tagline", "available", "what", "production", "hobbies"];
 
 const str = (v) => (typeof v === "string" ? v : "");

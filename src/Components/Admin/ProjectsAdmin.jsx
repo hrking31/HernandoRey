@@ -80,7 +80,7 @@ export default function ProjectsAdmin() {
   const [projects, setProjects] = useState(null);
   const [saved, setSaved] = useState({});
   const [dirty, setDirty] = useState(() => new Set());
-  const [open, setOpen] = useState(() => new Set());
+  const [openId, setOpenId] = useState(null); // solo un proyecto abierto a la vez
   const [draft, setDraft] = useState(EMPTY);
   const [showNew, setShowNew] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -111,16 +111,18 @@ export default function ProjectsAdmin() {
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
-  const toggle = (setter, id, on) =>
-    setter((prev) => {
+  // Marca o desmarca un proyecto como "con cambios sin guardar".
+  const markDirty = (id, on) =>
+    setDirty((prev) => {
       const next = new Set(prev);
-      (on ?? !next.has(id)) ? next.add(id) : next.delete(id);
+      if (on) next.add(id);
+      else next.delete(id);
       return next;
     });
 
   const handleChange = (id, field, value) => {
     setProjects((list) => list.map((p) => (p.id === id ? { ...p, [field]: value } : p)));
-    toggle(setDirty, id, true);
+    markDirty(id, true);
   };
 
   // Guarda el orden de todos (0, 1, 2…) sin tocar el resto de campos.
@@ -153,7 +155,7 @@ export default function ProjectsAdmin() {
       const data = { ...toFirestore(project), order: project.order ?? 0 };
       await updateDoc(doc(db, "proyectos", project.id), data);
       setSaved((prev) => ({ ...prev, [project.id]: { id: project.id, ...data } }));
-      toggle(setDirty, project.id, false);
+      markDirty(project.id, false);
       toast(`"${data.text}" guardado`);
     } catch (error) {
       console.error("Error al guardar proyecto:", error);
@@ -177,7 +179,7 @@ export default function ProjectsAdmin() {
         delete next[project.id];
         return next;
       });
-      toggle(setDirty, project.id, false);
+      markDirty(project.id, false);
       await persistOrder(rest);
       toast("Proyecto eliminado");
     } catch (error) {
@@ -221,14 +223,20 @@ export default function ProjectsAdmin() {
 
   return (
     <>
-      <Plegable title="Proyectos" dirty={dirty.size > 0}>
+      <Plegable title="Proyectos" en={["web"]} dirty={dirty.size > 0}>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm text-muted dark:text-muted-dark">
               Se muestran en este orden en la página Proyectos.
             </p>
           </div>
-          <Button onClick={() => setShowNew((v) => !v)} aria-expanded={showNew}>
+          <Button
+            onClick={() => {
+              setOpenId(null);
+              setShowNew((v) => !v);
+            }}
+            aria-expanded={showNew}
+          >
             <LuPlus aria-hidden="true" className="size-4" />
             Nuevo proyecto
           </Button>
@@ -258,7 +266,7 @@ export default function ProjectsAdmin() {
 
         <ol className="flex flex-col gap-3">
           {projects.map((project, index) => {
-            const isOpen = open.has(project.id);
+            const isOpen = openId === project.id;
             const isDirty = dirty.has(project.id);
             return (
               <li
@@ -278,7 +286,10 @@ export default function ProjectsAdmin() {
                   )}
                   <button
                     type="button"
-                    onClick={() => toggle(setOpen, project.id)}
+                    onClick={() => {
+                      setShowNew(false);
+                      setOpenId(isOpen ? null : project.id);
+                    }}
                     aria-expanded={isOpen}
                     className="flex min-h-11 flex-1 items-center gap-2 text-left font-black"
                   >

@@ -1,5 +1,5 @@
 // Piezas de formulario del panel de administración.
-import { useId, useState } from "react";
+import { createContext, useContext, useId, useState } from "react";
 import { LuCheck, LuChevronDown, LuRotateCw, LuSave } from "react-icons/lu";
 
 const controlClass =
@@ -54,24 +54,85 @@ export function SaveButton({ status, onClick }) {
   );
 }
 
+const AcordeonContext = createContext(null);
+
+// Dentro de un Acordeon solo hay una sección abierta: al abrir otra, la que
+// estaba abierta se cierra.
+export function Acordeon({ children }) {
+  const [openId, setOpenId] = useState(null);
+  return (
+    <AcordeonContext.Provider value={{ openId, setOpenId }}>{children}</AcordeonContext.Provider>
+  );
+}
+
+// Estado abierto/cerrado de una sección. Empieza cerrada.
+function useSeccion() {
+  const id = useId();
+  const accordion = useContext(AcordeonContext);
+  const [own, setOwn] = useState(false);
+  const open = accordion ? accordion.openId === id : own;
+  const toggle = () =>
+    accordion ? accordion.setOpenId(open ? null : id) : setOwn((v) => !v);
+  return { open, toggle, bodyId: `${id}cuerpo` };
+}
+
+// Dónde se ve lo que se edita: una mini ventana de navegador para la web y una
+// mini hoja con la esquina doblada para el PDF.
+const DESTINOS = {
+  web: (
+    <span
+      key="web"
+      title="Se muestra en la web"
+      className="inline-flex h-7 w-9 flex-col overflow-hidden rounded-md border-[1.5px] border-sky-700 dark:border-sky-400"
+    >
+      <span aria-hidden="true" className="flex h-2 items-center gap-0.5 bg-sky-700 px-1 dark:bg-sky-400">
+        <span className="size-1 rounded-full bg-white dark:bg-sky-950" />
+        <span className="size-1 rounded-full bg-white dark:bg-sky-950" />
+        <span className="size-1 rounded-full bg-white dark:bg-sky-950" />
+      </span>
+      <span className="grid flex-1 place-items-center text-[10px] leading-none font-black text-sky-800 dark:text-sky-300">
+        WEB
+      </span>
+    </span>
+  ),
+  pdf: (
+    <span
+      key="pdf"
+      title="Sale en el PDF"
+      className="relative inline-flex h-7 w-8 items-end justify-center rounded-sm bg-red-700 pb-1 text-[10px] leading-none font-black text-white [clip-path:polygon(0_0,calc(100%-9px)_0,100%_9px,100%_100%,0_100%)]"
+    >
+      <span aria-hidden="true" className="absolute top-0 right-0 size-[9px] rounded-bl-sm bg-red-300" />
+      PDF
+    </span>
+  ),
+};
+
+function Destinos({ en }) {
+  if (!en) return null;
+  return <span className="flex shrink-0 items-center gap-1.5">{en.map((key) => DESTINOS[key])}</span>;
+}
+
 // Sección del panel que se abre y se cierra con una flecha (como los proyectos).
 // Empieza cerrada; el contenido sigue montado al cerrarla, así no se pierde lo
 // que se esté editando. `dirty` pone un punto en la esquina de la flecha: avisa
-// de cambios sin guardar aunque la sección esté cerrada.
-export function Plegable({ title, dirty = false, children }) {
-  const [open, setOpen] = useState(false);
-  const bodyId = useId();
+// de cambios sin guardar aunque la sección esté cerrada. `en` lista dónde se ve
+// ("web", "pdf").
+export function Plegable({ title, en, dirty = false, children }) {
+  const { open, toggle, bodyId } = useSeccion();
   return (
     <section className="rounded-2xl border border-line bg-card dark:border-line-dark dark:bg-card-dark">
       <h2>
         <button
           type="button"
-          onClick={() => setOpen((v) => !v)}
+          onClick={toggle}
           aria-expanded={open}
           aria-controls={bodyId}
           className="group flex w-full cursor-pointer items-center gap-3 rounded-2xl p-4 text-left text-xl font-black transition-colors hover:bg-chip/50 md:px-6 dark:hover:bg-chip-dark/50"
         >
-          {title}
+          <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+            {title}
+            <Destinos en={en} />
+          </span>
           {/* La flecha vive en un círculo bien visible. Con cambios sin guardar el
               círculo se ilumina y un aro pulsa a su alrededor (quieto si se pide
               reducir el movimiento); no ocupa espacio extra. */}
@@ -102,9 +163,39 @@ export function Plegable({ title, dirty = false, children }) {
         </button>
       </h2>
       <div id={bodyId} hidden={!open} className="px-5 pb-5 md:px-6 md:pb-6">
-        {children}
+        {/* Las opciones de adentro (Grupo) también se abren de a una. */}
+        <Acordeon>{children}</Acordeon>
       </div>
     </section>
+  );
+}
+
+// Opción plegable dentro de una sección. También empieza cerrada y mantiene su
+// contenido montado.
+export function Grupo({ title, en, children }) {
+  const { open, toggle, bodyId } = useSeccion();
+  return (
+    <div className="rounded-xl border border-line dark:border-line-dark">
+      <h3>
+        <button
+          type="button"
+          onClick={toggle}
+          aria-expanded={open}
+          aria-controls={bodyId}
+          className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-2 text-left text-sm font-black transition-colors hover:bg-chip/50 dark:hover:bg-chip-dark/50"
+        >
+          {title}
+          <Destinos en={en} />
+          <LuChevronDown
+            aria-hidden="true"
+            className={`ml-auto size-5 shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+      </h3>
+      <div id={bodyId} hidden={!open}>
+        <div className="grid gap-4 px-4 pt-2 pb-4">{children}</div>
+      </div>
+    </div>
   );
 }
 

@@ -15,6 +15,8 @@ Mi sitio personal: portafolio de proyectos, CV y un blog que escribo en **Obsidi
 - **Portafolio** con proyectos destacados, filtros por categoría y enlaces a demo, código y artículos relacionados.
 - **Blog sin CMS:** los artículos se escriben en Obsidian y `npm run blog` los convierte a páginas web.
 - **Panel de administración** con Firebase Auth para editar proyectos, subir capturas y logos, y actualizar el CV sin tocar código.
+- **Tecnologías desde el panel:** cada una se marca para la página (uso a diario o he trabajado con) y para el CV (experiencia o en aprendizaje), con su logo.
+- **Carga rápida:** lo que viene de la base de datos se guarda en el navegador y en la siguiente visita aparece al instante.
 - **CV en PDF para ATS:** se genera en el navegador desde el panel (una columna, texto seleccionable) y se publica para descargarlo.
 - **PWA** instalable, modo claro y oscuro (respeta la preferencia del sistema) y diseño adaptable.
 - **Vista previa al compartir** en LinkedIn y WhatsApp (Open Graph).
@@ -94,7 +96,7 @@ Corregir o retirar un artículo es igual: se edita (o se quita `publicar: true`)
 scripts/sync-blog.mjs        Publicación de artículos desde Obsidian
 src/
   Components/
-    Admin/                   Panel: proyectos, imágenes, CV, avisos
+    Admin/                   Panel: proyectos, imágenes, tecnologías, CV, avisos
     Projects/                Tarjetas y sección pública de proyectos
     Layout/                  Piezas de maquetación compartidas
   content/blog/              Artículos generados (no se editan a mano)
@@ -140,8 +142,20 @@ En el repositorio de GitHub, *Settings → Secrets and variables → Actions*, s
 
 Ver [`.env.example`](.env.example). La configuración web de Firebase no es secreta: la seguridad la dan las **reglas de Firestore y Storage**, que solo permiten escribir al usuario administrador.
 
-## Contacto
+---
 
-- LinkedIn: [linkedin.com/in/hernandorey](https://www.linkedin.com/in/hernandorey/)
-- GitHub: [github.com/hrking31](https://github.com/hrking31)
-- Correo: hrking31@gmail.com
+<p align="center">
+  <a href="https://hernandorey-31.web.app/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hrking31/hrking31/main/firma/firma-es-oscuro.svg">
+      <img alt="Hernando Rey, Desarrollador Full Stack e Ingeniero Electrónico" src="https://raw.githubusercontent.com/hrking31/hrking31/main/firma/firma-es-claro.svg" width="100%">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://hernandorey-31.web.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hrking31/hrking31/main/firma/boton-portafolio-oscuro.svg"><img alt="Portafolio" src="https://raw.githubusercontent.com/hrking31/hrking31/main/firma/boton-portafolio-claro.svg" height="41"></picture></a>
+  <a href="https://www.linkedin.com/in/hernandorey/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hrking31/hrking31/main/firma/boton-linkedin-oscuro.svg"><img alt="LinkedIn" src="https://raw.githubusercontent.com/hrking31/hrking31/main/firma/boton-linkedin-claro.svg" height="41"></picture></a>
+  <a href="https://github.com/hrking31"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hrking31/hrking31/main/firma/boton-github-oscuro.svg"><img alt="GitHub" src="https://raw.githubusercontent.com/hrking31/hrking31/main/firma/boton-github-claro.svg" height="41"></picture></a>
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hrking31@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hrking31/hrking31/main/firma/boton-correo-oscuro.svg"><img alt="hrking31@gmail.com" src="https://raw.githubusercontent.com/hrking31/hrking31/main/firma/boton-correo-claro.svg" height="41"></picture></a>
+</p>

@@ -8,16 +8,15 @@ const cvRef = () => doc(db, "config", "cvData");
 
 export const clone = (o) => JSON.parse(JSON.stringify(o));
 
-export const LANGS = ["es", "en"];
+const LANGS = ["es", "en"];
 
-const LIST_KEYS = ["education", "skills", "languages", "employmentHistory", "projects"];
+const LIST_KEYS = ["education", "languages", "employmentHistory", "projects"];
 
 const emptyLang = (ui) => ({
   ui,
   jobTitle: "",
   professionalSummary: "",
   education: [],
-  skills: [],
   languages: [],
   employmentHistory: [],
   projects: [],
@@ -78,7 +77,6 @@ export function cleanData(data) {
     .filter((x) => x.label && x.link);
   for (const l of LANGS) {
     const d = out[l];
-    d.skills = lines(d.skills);
     d.languages = lines(d.languages);
     d.employmentHistory = d.employmentHistory
       .map((j) => ({ ...j, achievements: lines(j.achievements) }))
