@@ -1,3 +1,5 @@
+**Español** · [English](README.en.md)
+
 # Hernando Rey · Portafolio y blog
 
 [![Desplegar en Firebase Hosting](https://github.com/hrking31/hernandorey/actions/workflows/deploy.yml/badge.svg)](https://github.com/hrking31/hernandorey/actions/workflows/deploy.yml)
@@ -8,30 +10,59 @@ Mi sitio personal: portafolio de proyectos, CV y un blog que escribo en **Obsidi
 
 > Desarrollador Full Stack · Ingeniero electrónico · React, Node.js y Firebase · IoT con ESP32
 
+![Página de inicio del portafolio](docs/capturas/inicio.jpg)
+
+## En el celular
+
+<p align="center">
+  <img src="docs/capturas/movil-inicio.jpeg" alt="Página de inicio en el celular, modo oscuro" width="30%">
+  <img src="docs/capturas/movil-proyectos.jpeg" alt="Proyectos en el celular, modo claro" width="30%">
+  <img src="docs/capturas/movil-blog.jpeg" alt="Blog en el celular, modo claro" width="30%">
+</p>
+
+## Panel de administración
+
+Lo que no se ve desde fuera: todo el contenido se edita desde un panel privado.
+
+<details>
+<summary><b>Ver capturas del panel</b></summary>
+
+![Menú del panel de administración](docs/capturas/panel-inicio.jpg)
+
+| Tecnologías para la web y el PDF                               | Orden de los proyectos                                   |
+| -------------------------------------------------------------- | -------------------------------------------------------- |
+| ![Edición de tecnologías](docs/capturas/panel-tecnologias.jpg) | ![Lista de proyectos](docs/capturas/panel-proyectos.jpg) |
+
+</details>
+
 ---
 
 ## Qué hay dentro
 
 - **Portafolio** con proyectos destacados, filtros por categoría y enlaces a demo, código y artículos relacionados.
 - **Blog sin CMS:** los artículos se escriben en Obsidian y `npm run blog` los convierte a páginas web.
-- **Panel de administración** con Firebase Auth para editar proyectos, subir capturas y logos, y actualizar el CV sin tocar código.
+- **Panel de administración** con Firebase Auth para editar la página de inicio, los proyectos y el CV, y subir capturas y logos sin tocar código.
+- **Verificación en dos pasos** (código temporal, TOTP) para proteger el panel.
+- **Español e inglés:** la interfaz está en los dos idiomas; los artículos del blog se escriben en español.
 - **Tecnologías desde el panel:** cada una se marca para la página (uso a diario o he trabajado con) y para el CV (experiencia o en aprendizaje), con su logo.
 - **Carga rápida:** lo que viene de la base de datos se guarda en el navegador y en la siguiente visita aparece al instante.
 - **CV en PDF para ATS:** se genera en el navegador desde el panel (una columna, texto seleccionable) y se publica para descargarlo.
 - **PWA** instalable, modo claro y oscuro (respeta la preferencia del sistema) y diseño adaptable.
 - **Vista previa al compartir** en LinkedIn y WhatsApp (Open Graph).
-- **Animaciones al hacer scroll** sin librerías: IntersectionObserver, View Transitions y CSS, respetando *reducir movimiento*.
+- **Animaciones al hacer scroll** sin librerías: IntersectionObserver, View Transitions y CSS, respetando _reducir movimiento_.
 - **Despliegue continuo:** cada push a `main` se revisa, compila y publica solo con GitHub Actions; cada pull request recibe su propia vista previa.
 
 ## Tecnologías
 
-| Área | Herramientas |
-|---|---|
-| Frontend | React 18, React Router 7, Vite 6, Tailwind CSS 4 |
-| Backend como servicio | Firebase: Firestore, Auth, Storage y Hosting |
-| Blog | Obsidian, Markdown, react-markdown, remark-gfm, highlight.js |
-| Herramientas | Node.js (script de publicación), sharp (optimización de imágenes), vite-plugin-pwa, ESLint |
-| CI/CD | GitHub Actions, Firebase Hosting (producción y canales de vista previa) |
+| Área                  | Herramientas                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| Frontend              | React 18, React Router 7, Vite 6, Tailwind CSS 4                                           |
+| Idiomas y PDF         | i18next, react-i18next, React PDF                                                          |
+| Pruebas               | Vitest                                                                                     |
+| Backend como servicio | Firebase: Firestore, Auth, Storage y Hosting                                               |
+| Blog                  | Obsidian, Markdown, react-markdown, remark-gfm, highlight.js                               |
+| Herramientas          | Node.js (script de publicación), sharp (optimización de imágenes), vite-plugin-pwa, ESLint |
+| CI/CD                 | GitHub Actions, Firebase Hosting (producción y canales de vista previa)                    |
 
 ## Blog: de Obsidian a la web
 
@@ -51,12 +82,12 @@ flowchart LR
 
 El script ([`scripts/sync-blog.mjs`](scripts/sync-blog.mjs)) resuelve lo que un lector de Markdown estándar no entiende:
 
-| Sintaxis de Obsidian | Resultado en la web |
-|---|---|
-| `![[foto.jpg]]` | Imagen normal, optimizada a WebP |
-| `![[diagrama.canvas]]` | Su exportación como imagen |
-| `[[Otra nota\|alias]]` | Texto plano |
-| `> [!tip] Título` | Recuadro de color con título ([`remarkCallouts.js`](src/utils/remarkCallouts.js)) |
+| Sintaxis de Obsidian   | Resultado en la web                                                               |
+| ---------------------- | --------------------------------------------------------------------------------- |
+| `![[foto.jpg]]`        | Imagen normal, optimizada a WebP                                                  |
+| `![[diagrama.canvas]]` | Su exportación como imagen                                                        |
+| `[[Otra nota\|alias]]` | Texto plano                                                                       |
+| `> [!tip] Título`      | Recuadro de color con título ([`remarkCallouts.js`](src/utils/remarkCallouts.js)) |
 
 La bóveda solo se **lee**: el script nunca escribe en ella, y solo se publican las notas marcadas.
 
@@ -81,11 +112,11 @@ flowchart LR
 
 El flujo está en [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
 
-| Evento | Qué pasa |
-|---|---|
-| Push a `main` | Lint → build → publicación en el sitio real |
+| Evento                | Qué pasa                                                                           |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| Push a `main`         | Lint → build → publicación en el sitio real                                        |
 | Pull request a `main` | Lint → build → canal de vista previa de Firebase, con el enlace comentado en el PR |
-| Dos push seguidos | El segundo cancela al primero, para no publicar una versión vieja |
+| Dos push seguidos     | El segundo cancela al primero, para no publicar una versión vieja                  |
 
 Corregir o retirar un artículo es igual: se edita (o se quita `publicar: true`) en Obsidian, `npm run blog` y push.
 
@@ -96,20 +127,22 @@ Corregir o retirar un artículo es igual: se edita (o se quita `publicar: true`)
 scripts/sync-blog.mjs        Publicación de artículos desde Obsidian
 src/
   Components/
-    Admin/                   Panel: proyectos, imágenes, tecnologías, CV, avisos
+    Admin/                   Panel: inicio, proyectos, imágenes, tecnologías, CV, seguridad
     Projects/                Tarjetas y sección pública de proyectos
     Layout/                  Piezas de maquetación compartidas
-  content/blog/              Artículos generados (no se editan a mano)
-  hooks/                     useAuthUser, useCvUrl, useScrollReveal
+  content/                   Datos editables y su caché
+    blog/                    Artículos generados (no se editan a mano)
+  hooks/                     Sesión, datos del CV, página de inicio, tecnologías, animaciones
+  i18n/                      Textos en español e inglés
   utils/                     remarkCallouts, inclinación de tarjetas, listas, rutas de Storage
-  Views/                     Inicio, Hola, Blog, Artículo, Login, Panel
+  Views/                     Inicio, Hola, Proyectos, Blog, Artículo, Login, Panel
 ```
 
 El panel, el login y el procesador de Markdown se cargan con `React.lazy`, así los visitantes solo descargan lo que ven.
 
 ## Cómo ejecutarlo
 
-Requisitos: **Node.js 20.12 o superior** y un proyecto de Firebase.
+Requisitos: **Node.js 22.12 o superior** (versiones 22, 24 o 26 en adelante) y un proyecto de Firebase.
 
 ```bash
 git clone https://github.com/hrking31/hernandorey.git
@@ -119,24 +152,29 @@ cp .env.example .env.local   # y completa los valores
 npm run dev
 ```
 
-| Comando | Qué hace |
-|---|---|
-| `npm run dev` | Servidor de desarrollo |
-| `npm run blog` | Trae de Obsidian las notas con `publicar: true` |
-| `npm run build` | Compila para producción en `dist/` |
-| `npm run preview` | Sirve la versión compilada |
-| `npm run lint` | Revisa el código con ESLint |
+| Comando           | Qué hace                                        |
+| ----------------- | ----------------------------------------------- |
+| `npm run dev`     | Servidor de desarrollo                          |
+| `npm run blog`    | Trae de Obsidian las notas con `publicar: true` |
+| `npm run build`   | Compila para producción en `dist/`              |
+| `npm run preview` | Sirve la versión compilada                      |
+| `npm run lint`    | Revisa el código con ESLint                     |
+| `npm run test`    | Ejecuta las pruebas con Vitest                  |
 
 Despliegue: automático con GitHub Actions al hacer push a `main` (ver [Publicación](#publicación-de-la-nota-al-sitio-en-vivo)). A mano sigue funcionando `npm run build && firebase deploy`.
 
+### Pruebas
+
+Las pruebas se ejecutan en el PC con `npm run test`, limitadas a 3 procesos en paralelo para no agotar la memoria. El flujo de publicación revisa y compila el código, pero no las ejecuta.
+
 ### Configurar el despliegue automático (una sola vez)
 
-En el repositorio de GitHub, *Settings → Secrets and variables → Actions*, se crean estos secretos:
+En el repositorio de GitHub, _Settings → Secrets and variables → Actions_, se crean estos secretos:
 
-| Secreto | Valor |
-|---|---|
-| `FIREBASE_SERVICE_ACCOUNT_HERNANDOREY_31` | Lo crea solo `firebase init hosting:github`: una cuenta de servicio con permiso únicamente sobre Hosting |
-| `VITE_FIREBASE_API_KEY` … `VITE_FIREBASE_APP_ID` | Los mismos seis valores de `.env.local` |
+| Secreto                                          | Valor                                                                                                    |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `FIREBASE_SERVICE_ACCOUNT_HERNANDOREY_31`        | Lo crea solo `firebase init hosting:github`: una cuenta de servicio con permiso únicamente sobre Hosting |
+| `VITE_FIREBASE_API_KEY` … `VITE_FIREBASE_APP_ID` | Los mismos seis valores de `.env.local`                                                                  |
 
 ### Variables de entorno
 
