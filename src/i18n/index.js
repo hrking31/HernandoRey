@@ -14,5 +14,3 @@ i18n.use(initReactI18next).init({
   // React ya escapa el texto.
   interpolation: { escapeValue: false },
 });
-
-export default i18n;
