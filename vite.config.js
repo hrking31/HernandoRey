@@ -19,7 +19,7 @@ export default defineConfig({
         // cuando alguien abre uno (y así sigue funcionando sin internet).
         // Tampoco el generador de PDF del panel (react-pdf pesa ~1,2 MB): solo
         // lo usa el administrador, no tiene sentido que lo baje cada visitante.
-        globIgnores: ["**/articulo-*.js", "**/react-pdf*.js", "**/CvDocument-*.js"],
+        globIgnores: ["**/articulo-*.js", "**/react-pdf*.js", "**/CvDocument-*.js", "**/og-image.*"],
         runtimeCaching: [
           {
             // Se guarda la primera vez que el administrador genera un PDF y se
