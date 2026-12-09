@@ -27,8 +27,8 @@
     "live": "IN PRODUCTION",
     "client": "Real client",
     "techs": "Technologies",
-    "live_demo": "See it live",
-    "demo": "View demo",
+    "live_demo": "Visit the site",
+    "demo": "Visit the site",
     "code": "Code",
     "blog": "Read on the blog"
   },

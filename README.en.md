@@ -20,30 +20,32 @@ My personal site: a project portfolio, my résumé and a blog I write in **Obsid
 ## Screenshots
 
 <p align="center">
-  <img src="docs/capturas/inicio.jpg" alt="Portfolio home page, on a computer" width="68%">
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/capturas/movil-inicio.jpeg" alt="Home page on a phone, dark mode" width="22%">
+  <img src="docs/capturas/inicio.jpg" alt="Portfolio home page, on a computer" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/capturas/movil-inicio.jpeg" alt="Home page on a phone, dark mode" width="28%">
+  &nbsp;&nbsp;
+  <img src="docs/capturas/movil-proyectos.jpeg" alt="Projects on a phone, light mode" width="28%">
+  &nbsp;&nbsp;
+  <img src="docs/capturas/movil-blog.jpeg" alt="Blog on a phone, light mode" width="28%">
 </p>
 
 <details>
-<summary><b>Show more screenshots (admin panel and mobile)</b></summary>
+<summary><b>Show admin panel screenshots</b></summary>
 
 What you can't see from the outside: all the content is edited from a private panel. Screenshots show the Spanish interface.
 
 <p align="center">
-  <img src="docs/capturas/panel-inicio.jpg" alt="Admin panel menu" width="68%">
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/capturas/movil-proyectos.jpeg" alt="Projects on a phone, light mode" width="22%">
+  <img src="docs/capturas/panel-inicio.jpg" alt="Admin panel menu" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/capturas/panel-tecnologias.jpg" alt="Technology editor for the web and the PDF" width="68%">
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/capturas/movil-blog.jpeg" alt="Blog on a phone, light mode" width="22%">
+  <img src="docs/capturas/panel-tecnologias.jpg" alt="Technology editor for the web and the PDF" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/capturas/panel-proyectos.jpg" alt="Project list and its order" width="68%">
+  <img src="docs/capturas/panel-proyectos.jpg" alt="Project list and its order" width="100%">
 </p>
 
 </details>

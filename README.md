@@ -20,30 +20,32 @@ Mi sitio personal: portafolio de proyectos, CV y un blog que escribo en **Obsidi
 ## Capturas
 
 <p align="center">
-  <img src="docs/capturas/inicio.jpg" alt="Página de inicio del portafolio, en un computador" width="68%">
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/capturas/movil-inicio.jpeg" alt="Página de inicio en un celular, modo oscuro" width="22%">
+  <img src="docs/capturas/inicio.jpg" alt="Página de inicio del portafolio, en un computador" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/capturas/movil-inicio.jpeg" alt="Página de inicio en un celular, modo oscuro" width="28%">
+  &nbsp;&nbsp;
+  <img src="docs/capturas/movil-proyectos.jpeg" alt="Proyectos en un celular, modo claro" width="28%">
+  &nbsp;&nbsp;
+  <img src="docs/capturas/movil-blog.jpeg" alt="Blog en un celular, modo claro" width="28%">
 </p>
 
 <details>
-<summary><b>Ver más capturas (panel de administración y celular)</b></summary>
+<summary><b>Ver capturas del panel de administración</b></summary>
 
 Lo que no se ve desde fuera: todo el contenido se edita desde un panel privado.
 
 <p align="center">
-  <img src="docs/capturas/panel-inicio.jpg" alt="Menú del panel de administración" width="68%">
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/capturas/movil-proyectos.jpeg" alt="Proyectos en un celular, modo claro" width="22%">
+  <img src="docs/capturas/panel-inicio.jpg" alt="Menú del panel de administración" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/capturas/panel-tecnologias.jpg" alt="Edición de las tecnologías para la web y el PDF" width="68%">
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="docs/capturas/movil-blog.jpeg" alt="Blog en un celular, modo claro" width="22%">
+  <img src="docs/capturas/panel-tecnologias.jpg" alt="Edición de las tecnologías para la web y el PDF" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/capturas/panel-proyectos.jpg" alt="Lista de proyectos y su orden" width="68%">
+  <img src="docs/capturas/panel-proyectos.jpg" alt="Lista de proyectos y su orden" width="100%">
 </p>
 
 </details>
