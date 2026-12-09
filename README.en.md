@@ -2,7 +2,7 @@
 
 # Hernando Rey · Portfolio and blog
 
-[![Deploy to Firebase Hosting](https://github.com/hrking31/hernandorey/actions/workflows/deploy.yml/badge.svg)](https://github.com/hrking31/hernandorey/actions/workflows/deploy.yml)
+[![Deploy to Firebase Hosting](https://github.com/hrking31/HernandoRey/actions/workflows/deploy.yml/badge.svg)](https://github.com/hrking31/HernandoRey/actions/workflows/deploy.yml)
 
 My personal site: a project portfolio, my résumé and a blog I write in **Obsidian** and publish with my own script, without a CMS.
 
@@ -145,8 +145,8 @@ The panel, the login and the Markdown processor are loaded with `React.lazy`, so
 Requirements: **Node.js 22.12 or later** (versions 22, 24, or 26 and up) and a Firebase project.
 
 ```bash
-git clone https://github.com/hrking31/hernandorey.git
-cd hernandorey
+git clone https://github.com/hrking31/HernandoRey.git
+cd HernandoRey
 npm install
 cp .env.example .env.local   # then fill in the values
 npm run dev

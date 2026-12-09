@@ -2,7 +2,7 @@
 
 # Hernando Rey · Portafolio y blog
 
-[![Desplegar en Firebase Hosting](https://github.com/hrking31/hernandorey/actions/workflows/deploy.yml/badge.svg)](https://github.com/hrking31/hernandorey/actions/workflows/deploy.yml)
+[![Desplegar en Firebase Hosting](https://github.com/hrking31/HernandoRey/actions/workflows/deploy.yml/badge.svg)](https://github.com/hrking31/HernandoRey/actions/workflows/deploy.yml)
 
 Mi sitio personal: portafolio de proyectos, CV y un blog que escribo en **Obsidian** y publico con un script propio, sin CMS.
 
@@ -145,8 +145,8 @@ El panel, el login y el procesador de Markdown se cargan con `React.lazy`, así 
 Requisitos: **Node.js 22.12 o superior** (versiones 22, 24 o 26 en adelante) y un proyecto de Firebase.
 
 ```bash
-git clone https://github.com/hrking31/hernandorey.git
-cd hernandorey
+git clone https://github.com/hrking31/HernandoRey.git
+cd HernandoRey
 npm install
 cp .env.example .env.local   # y completa los valores
 npm run dev
