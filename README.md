@@ -60,7 +60,7 @@ Lo que no se ve desde fuera: todo el contenido se edita desde un panel privado.
 
 ## Funciones
 
-- **Portafolio** con proyectos destacados, filtros por categoría y enlaces a demo, código y artículos relacionados.
+- **Portafolio** con proyectos destacados, filtros por categoría y enlaces al sitio, código y artículos relacionados.
 - **Blog sin CMS:** los artículos se escriben en Obsidian y `npm run blog` los convierte a páginas web.
 - **Panel de administración** con Firebase Auth para editar la página de inicio, los proyectos y el CV, y subir capturas y logos sin tocar código.
 - **Verificación en dos pasos** (código temporal, TOTP) para proteger el panel.

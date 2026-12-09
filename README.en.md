@@ -60,7 +60,7 @@ What you can't see from the outside: all the content is edited from a private pa
 
 ## Features
 
-- **Portfolio** with featured projects, category filters and links to demos, code and related articles.
+- **Portfolio** with featured projects, category filters and links to the sites, code and related articles.
 - **Blog without a CMS:** articles are written in Obsidian and `npm run blog` turns them into web pages.
 - **Admin panel** with Firebase Auth to edit the home page, projects and résumé, and upload screenshots and logos without touching code.
 - **Two-step verification** (time-based code, TOTP) to protect the panel.
