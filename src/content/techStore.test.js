@@ -9,8 +9,15 @@ vi.mock("firebase/firestore/lite", () => ({
 vi.mock("../Components/Firebase/Firebase", () => ({ db: {} }));
 
 const { getDoc, setDoc } = await import("firebase/firestore/lite");
-const { CATEGORIES, loadTechs, normalizeTechs, readCachedTechs, saveTechs, skillLines } =
-  await import("./techStore");
+const {
+  CATEGORIES,
+  groupTechs,
+  loadTechs,
+  normalizeTechs,
+  readCachedTechs,
+  saveTechs,
+  skillLines,
+} = await import("./techStore");
 
 const tech = (patch) => ({
   name: "X",
@@ -193,5 +200,31 @@ describe("loadTechs", () => {
     localStorage.setItem("techData", JSON.stringify({ items: [{ name: "Copia" }] }));
     getDoc.mockRejectedValue(new Error("sin internet"));
     expect((await loadTechs(true)).map((t) => t.name)).toEqual(["Copia"]);
+  });
+});
+
+describe("groupTechs", () => {
+  const items = [
+    tech({ name: "React", pdf: "experiencia", category: "frontend" }),
+    tech({ name: "Firebase", pdf: "experiencia", category: "backend" }),
+    tech({ name: "Vite", pdf: "experiencia", category: "frontend" }),
+    tech({ name: "Docker", pdf: "aprendiendo", category: "pruebas" }),
+    tech({ name: "Figma", pdf: "", category: "frontend" }),
+  ];
+
+  it("agrupa por categoría, en el orden del CV, y deja fuera lo que no es experiencia", () => {
+    expect(groupTechs(items, "es")).toEqual([
+      { title: "Frontend", names: ["React", "Vite"] },
+      { title: "Backend y datos", names: ["Firebase"] },
+    ]);
+  });
+
+  it("pone los títulos en el idioma de la página", () => {
+    expect(groupTechs(items, "en").map((g) => g.title)).toEqual(["Frontend", "Backend & data"]);
+  });
+
+  it("sin tecnologías con experiencia no hay grupos", () => {
+    expect(groupTechs([], "es")).toEqual([]);
+    expect(groupTechs([tech({ name: "Docker", pdf: "aprendiendo" })], "es")).toEqual([]);
   });
 });

@@ -76,6 +76,15 @@ export function skillLines(items, lang) {
   ].filter(Boolean);
 }
 
+/** Tecnologías con experiencia, agrupadas por categoría y en el orden del CV. */
+export function groupTechs(items, lang) {
+  const l = lang === "en" ? "en" : "es";
+  return CATEGORIES.map((c) => ({
+    title: c[l],
+    names: items.filter((t) => t.pdf === "experiencia" && t.category === c.value).map((t) => t.name),
+  })).filter((g) => g.names.length > 0);
+}
+
 // Última versión leída, guardada en el navegador: la próxima visita muestra la
 // lista al instante y luego se actualiza con lo de Firestore.
 const LS_KEY = "techData";

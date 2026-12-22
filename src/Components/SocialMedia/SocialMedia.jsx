@@ -46,7 +46,7 @@ export default function SocialMedia() {
         href={`mailto:${EMAIL}`}
         aria-label={t("social.mail", { email: EMAIL })}
         title={EMAIL}
-        className={`${iconClass} hover:bg-brand-strong`}
+        className={`${iconClass} hover:bg-[#ea4335]`}
       >
         <LuMail className="size-5" />
       </a>

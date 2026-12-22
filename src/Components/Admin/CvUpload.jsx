@@ -96,7 +96,7 @@ function CvSlot({ slot, currentUrl }) {
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={handleGenerate} disabled={generating}>
           <LuFileText aria-hidden="true" className="size-4" />
-          {generating ? "Generando…" : "Generar PDF ATS"}
+          {generating ? "Generando…" : "Generar PDF"}
         </Button>
         {/* Mismo botón en los dos; si ese CV aún no existe, avisa en vez de abrir. */}
         {cvUrl ? (

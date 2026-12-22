@@ -8,11 +8,12 @@
     "main": "Principal",
     "proyectos": "Proyectos",
     "sobre": "Sobre mí",
-    "blog": "Blog"
+    "blog": "Blog",
+    "cv": "CV"
   },
   "projects": {
     "title": "¿Qué he hecho?",
-    "intro": "Tres proyectos están en producción con clientes reales. Los demás son herramientas y experimentos propios.",
+    "intro": "Dos proyectos están en producción con clientes reales y VoxDei está en su etapa final. Los demás son herramientas y experimentos propios.",
     "all": "Todos",
     "filter": "Filtrar proyectos por categoría",
     "error": "No se pudieron cargar los proyectos. Intenta recargar la página."
@@ -44,8 +45,21 @@
   },
   "landing": {
     "contact": "Escríbeme",
-    "projects": "Ver proyectos",
-    "cv": "Descargar CV"
+    "cv": "Descargar CV",
+    "delivered": "Lo que he entregado",
+    "featured": "Proyectos destacados",
+    "all": "Ver todos los proyectos",
+    "badgeClient": "En producción · cliente real",
+    "badgeOwn": "Proyecto propio",
+    "visit": "Visitar el sitio",
+    "stack": "Con qué trabajo",
+    "ctaTitle": "¿Hablamos de tu próximo proyecto?",
+    "ctaText": "Escríbeme y te respondo por correo.",
+    "viewCv": "Ver CV en la web"
+  },
+  "cv": {
+    "title": "Hernando Rey · CV",
+    "download": "Descargar PDF"
   },
   "blog": {
     "title": "Blog",

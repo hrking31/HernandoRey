@@ -8,11 +8,12 @@
     "main": "Main",
     "proyectos": "Projects",
     "sobre": "About",
-    "blog": "Blog"
+    "blog": "Blog",
+    "cv": "Resume"
   },
   "projects": {
     "title": "What have I built?",
-    "intro": "Three projects are in production with real clients. The rest are my own tools and experiments.",
+    "intro": "Two projects are in production with real clients and VoxDei is in its final stage. The rest are my own tools and experiments.",
     "all": "All",
     "filter": "Filter projects by category",
     "error": "Projects couldn't be loaded. Try reloading the page."
@@ -55,8 +56,21 @@
   },
   "landing": {
     "contact": "Email me",
-    "projects": "See projects",
-    "cv": "Download resume"
+    "cv": "Download resume",
+    "delivered": "What I've delivered",
+    "featured": "Featured projects",
+    "all": "See all projects",
+    "badgeClient": "In production · real client",
+    "badgeOwn": "Personal project",
+    "visit": "Visit the site",
+    "stack": "What I work with",
+    "ctaTitle": "Shall we talk about your next project?",
+    "ctaText": "Email me and I'll reply by email.",
+    "viewCv": "View resume online"
+  },
+  "cv": {
+    "title": "Hernando Rey · Resume",
+    "download": "Download PDF"
   },
   "blog": {
     "title": "Blog",

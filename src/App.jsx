@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from "react";
-import { Landing, Hola, Blog, Proyectos } from "./Views";
+import { Landing, Hola, Blog, Proyectos, Cv } from "./Views";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ProtectedRoutes } from "./Components/ProtectedRoutes/ProtectedRoutes.jsx";
@@ -65,6 +65,7 @@ export default function App() {
               <Route index element={<Landing />} />
               <Route path="proyectos" element={<Proyectos />} />
               <Route path="sobre-mi" element={<Hola />} />
+              <Route path="cv" element={<Cv />} />
               <Route path="hola" element={<HolaRedirect />} />
               <Route path="blog" element={<Blog />} />
               <Route path="blog/:slug" element={<Post />} />

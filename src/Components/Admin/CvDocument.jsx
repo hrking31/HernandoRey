@@ -1,5 +1,6 @@
 import { Document, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import { buildResume, emptyData } from "../../content/cvStore";
+import { fullName, noProtocol, prettyPhone } from "../../utils/cvFormat";
 
 // PDF del CV pensado para que lo lean los sistemas de selección (ATS): una
 // sola columna, texto real, sin iconos ni tablas y en el orden Perfil →
@@ -13,8 +14,8 @@ const RULE = "#dcdad5";
 
 const s = StyleSheet.create({
   page: {
-    paddingTop: 30,
-    paddingBottom: 30,
+    paddingTop: 26,
+    paddingBottom: 24,
     paddingHorizontal: 42,
     fontFamily: "Helvetica",
     fontSize: 10,
@@ -59,21 +60,15 @@ function Lead({ text }) {
   );
 }
 
-// +573028446805 → +57 302 844 6805
-const prettyPhone = (p) => p.replace(/^\+57(\d{3})(\d{3})(\d{4})$/, "+57 $1 $2 $3");
-const noProtocol = (url) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-
 export default function CvDocument({ lang = "es", data = emptyData, skills = [] }) {
   const r = buildResume(data, lang);
-  const fullName = `${r.firstName[0]}${r.firstName.slice(1).toLowerCase()} ${r.lastName[0]}${r.lastName
-    .slice(1)
-    .toLowerCase()}`;
+  const name = fullName(r.firstName, r.lastName);
 
   return (
-    <Document title={`CV ${fullName}`} author={fullName} language={lang}>
+    <Document title={`CV ${name}`} author={name} language={lang}>
       <Page size="A4" style={s.page}>
         <View style={s.header}>
-          <Text style={s.name}>{fullName}</Text>
+          <Text style={s.name}>{name}</Text>
           <Text style={s.role}>{r.jobTitle}</Text>
           <View style={s.contact}>
             <Text style={s.contactItem}>{r.address}</Text>
@@ -143,9 +138,11 @@ export default function CvDocument({ lang = "es", data = emptyData, skills = [] 
         <View style={s.section} wrap={false}>
           <Text style={s.h2}>{r.ui.projects.toUpperCase()}</Text>
           {r.projects.map((p, i) => (
-            <View key={p.name} style={i ? s.gap : undefined}>
-              <Text style={s.h3}>{p.name}</Text>
-              <Text>{p.description}</Text>
+            <View key={p.name} style={i ? s.tight : undefined}>
+              <Text>
+                <Text style={s.bold}>{p.name}: </Text>
+                {p.description}
+              </Text>
             </View>
           ))}
         </View>
