@@ -28,9 +28,9 @@ service cloud.firestore {
     }
 
     // Contadores de visitas (sitio y tarjeta). Cualquiera puede sumar de a 1,
-    // sin guardar nada más; solo el administrador los lee.
+    // sin guardar nada más; solo el administrador los lee y los pone en cero.
     match /visitas/{id} {
-      allow read: if esAdmin();
+      allow read, write: if esAdmin();
       allow create: if id in ["sitio", "nfc", "qr", "enlace"]
         && request.resource.data.keys().hasOnly(["total"])
         && request.resource.data.total == 1;

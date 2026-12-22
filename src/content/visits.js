@@ -26,6 +26,11 @@ export function countSiteVisit() {
   setDoc(doc(db, "visitas", "sitio"), { total: increment(1) }, { merge: true }).catch(() => {});
 }
 
+/** Deja un contador en cero (solo el administrador, ver firestore.rules). */
+export function resetVisits(id) {
+  return setDoc(doc(db, "visitas", id), { total: 0 });
+}
+
 export async function loadVisits() {
   const snaps = await Promise.all(COUNTERS.map(({ id }) => getDoc(doc(db, "visitas", id))));
   return COUNTERS.map((counter, i) => ({ ...counter, total: snaps[i].data()?.total ?? 0 }));

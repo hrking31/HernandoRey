@@ -10,7 +10,7 @@ vi.mock("firebase/firestore/lite", () => ({
 vi.mock("../Components/Firebase/Firebase", () => ({ db: {} }));
 
 const { getDoc, setDoc } = await import("firebase/firestore/lite");
-const { COUNTERS, countSiteVisit, loadVisits } = await import("./visits");
+const { COUNTERS, countSiteVisit, loadVisits, resetVisits } = await import("./visits");
 
 const visit = (hostname, pathname = "/") =>
   vi.stubGlobal("window", { location: { hostname, pathname } });
@@ -47,6 +47,14 @@ describe("countSiteVisit", () => {
     vi.stubGlobal("sessionStorage", memoryStorage({ broken: true }));
     expect(() => countSiteVisit()).not.toThrow();
     expect(setDoc).not.toHaveBeenCalled();
+  });
+});
+
+describe("resetVisits", () => {
+  it("deja en cero solo el contador pedido", async () => {
+    await resetVisits("qr");
+    expect(setDoc).toHaveBeenCalledTimes(1);
+    expect(setDoc).toHaveBeenCalledWith("qr", { total: 0 });
   });
 });
 
