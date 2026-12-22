@@ -8,6 +8,7 @@ const ARCHIVOS = [
   "/tarjeta/tarjeta.js",
   "/tarjeta/raleway.woff2",
   "/tarjeta/leon.svg",
+  "/tarjeta/foto.webp",
   "/tarjeta/qr.svg",
   "/tarjeta/hernando-rey.vcf",
   "/tarjeta/hernando-rey-en.vcf",

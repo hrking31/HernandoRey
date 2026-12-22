@@ -36,7 +36,11 @@
     <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
 
     <section class="who">
-      <img class="av" src="/tarjeta/leon.svg" width="118" height="118" alt="">
+      <!-- El león se desvanece y queda la foto (animación en tarjeta.css) -->
+      <div class="av">
+        <img class="av-leon" src="/tarjeta/leon.svg" alt="">
+        <img class="av-foto" src="/tarjeta/foto.webp" alt="Hernando Rey">
+      </div>
       <p class="hi" data-t="hi">Hola, soy</p>
       <h1>Hernando Rey</h1>
       <div class="ul"></div>
@@ -49,7 +53,6 @@
     <a class="save" id="save" href="/tarjeta/hernando-rey.vcf">
       <svg class="i" aria-hidden="true"><use href="#i-dl"/></svg><span data-t="save">Guardar contacto</span>
     </a>
-    <p class="hint" data-t="saveHint">Se agrega a tus contactos con nombre, celular, correo y enlaces.</p>
 
     <div class="acts">
       <a class="act" href="tel:+573028446805"><svg class="i" aria-hidden="true"><use href="#i-ph"/></svg><span data-t="call">Llamar</span><small>+57 302 844 6805</small></a>
