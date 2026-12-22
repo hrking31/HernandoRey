@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { buttonPrimary, buttonSecondary } from "../Layout/Layout";
-import { EMAIL, LINKEDIN } from "../SocialMedia/SocialMedia";
+import { EMAIL, LINKEDIN } from "../../content/contact";
 import { inLang, loadProjects, readCachedProjects } from "../../utils/projects";
 import { useLang } from "../../i18n/lang";
 

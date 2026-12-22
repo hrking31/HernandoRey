@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { LuArrowRight, LuDownload, LuMail } from "react-icons/lu";
-import SocialMedia, { EMAIL, LINKEDIN } from "../../Components/SocialMedia/SocialMedia";
+import SocialMedia from "../../Components/SocialMedia/SocialMedia";
+import MailLink from "../../Components/MailLink/MailLink";
 import {
   Page,
   Section,
@@ -18,9 +19,8 @@ import useTechs from "../../hooks/useTechs";
 import RevealText from "../../Components/RevealText/RevealText";
 import { groupTechs } from "../../content/techStore";
 import { inLang, loadProjects, readCachedProjects } from "../../utils/projects";
+import { EMAIL, GITHUB, LINKEDIN } from "../../content/contact";
 import { useLang } from "../../i18n/lang";
-
-const GITHUB = "https://github.com/hrking31";
 
 // Lo que va entre **dobles asteriscos** sale en negrita.
 function Rich({ text }) {
@@ -153,10 +153,10 @@ export default function Landing() {
     </a>
   );
   const mailButton = (
-    <a href={`mailto:${EMAIL}`} className={buttonSecondary}>
+    <MailLink className={buttonSecondary}>
       <LuMail className="size-4" aria-hidden="true" />
       {t("landing.contact")}
-    </a>
+    </MailLink>
   );
   const linkButton = "inline-flex h-11 items-center gap-2 rounded-xl bg-chip px-4 text-[15px] font-extrabold transition hover:text-brand-strong dark:bg-chip-dark dark:hover:text-brand";
 
@@ -170,14 +170,13 @@ export default function Landing() {
         <div className="flex min-w-0 flex-1 flex-col items-center gap-4 text-center min-[992px]:items-start min-[992px]:text-left">
           {/* Quien lee "Disponible" quiere escribir: el aviso abre el correo. */}
           {L.available && (
-            <a
-              href={`mailto:${EMAIL}`}
+            <MailLink
               title={`${t("landing.contact")}: ${EMAIL}`}
               className="inline-flex items-center gap-2 rounded-full bg-green-600/13 px-3.5 py-1.5 text-sm font-extrabold transition-colors hover:bg-green-600/22 dark:bg-green-400/13 dark:hover:bg-green-400/22"
             >
               <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-green-600 ring-4 ring-green-600/25 dark:bg-green-400 dark:ring-green-400/25" />
               {L.available}
-            </a>
+            </MailLink>
           )}
           <div>
             <p className="text-2xl font-bold">
@@ -221,7 +220,12 @@ export default function Landing() {
               GitHub
             </a>
           </div>
-          <p className="text-sm font-semibold text-muted dark:text-muted-dark">{EMAIL}</p>
+          {/* La línea personal (aficiones), discreta y al final de la presentación. */}
+          {L.hobbies && (
+            <p className="max-w-[62ch] border-t border-line pt-4 text-[15px] leading-snug font-medium text-muted dark:border-line-dark dark:text-muted-dark">
+              {L.hobbies}
+            </p>
+          )}
         </div>
 
         {/* Las cifras, en un cuadro aparte a la derecha (debajo en pantallas chicas). */}
@@ -265,12 +269,9 @@ export default function Landing() {
             <p className="mt-2 text-lg font-semibold opacity-90">{t("landing.ctaText")}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a
-              href={`mailto:${EMAIL}`}
-              className="inline-flex h-11 items-center rounded-xl bg-ink px-5 text-[15px] font-extrabold text-white transition hover:brightness-125 dark:bg-ink-dark dark:text-surface-dark"
-            >
+            <MailLink className="inline-flex h-11 items-center gap-2 rounded-xl bg-ink px-5 text-[15px] font-extrabold text-white transition hover:brightness-125 dark:bg-ink-dark dark:text-surface-dark">
               {EMAIL}
-            </a>
+            </MailLink>
             <Link
               to={to("/cv")}
               className="inline-flex h-11 items-center gap-2 rounded-xl border-[1.5px] border-white px-5 text-[15px] font-extrabold transition hover:bg-white/15"
@@ -283,10 +284,13 @@ export default function Landing() {
       </Section>
 
       <Divider className="mt-12 mb-11 min-[900px]:mb-15" />
-      <SocialMedia />
+      {/* En el celular, espacio extra para que los íconos no queden pegados a la barra fija de abajo. */}
+      <div className="pb-20 min-[993px]:pb-0">
+        <SocialMedia />
+      </div>
 
       {/* Solo en el celular: el contacto queda fijo sobre la barra de abajo. */}
-      <div className="fixed inset-x-0 bottom-[calc(52px+env(safe-area-inset-bottom))] z-[999] flex gap-2 border-t border-line bg-surface/95 p-2 backdrop-blur dark:border-line-dark dark:bg-surface-dark/95 min-[993px]:hidden print:hidden [&>a]:flex-1">
+      <div className="fixed inset-x-0 bottom-[calc(52px+env(safe-area-inset-bottom))] z-[999] flex gap-2 border-t border-line bg-surface/95 p-2 backdrop-blur dark:border-line-dark dark:bg-surface-dark/95 min-[993px]:hidden print:hidden [&>a]:flex-1 [&>a]:px-3 [&>a]:whitespace-nowrap">
         {cvButton}
         {mailButton}
       </div>
