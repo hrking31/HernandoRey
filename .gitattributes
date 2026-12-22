@@ -1,0 +1,2 @@
+# El formato de contacto pide saltos de línea de Windows (CRLF).
+*.vcf text eol=crlf

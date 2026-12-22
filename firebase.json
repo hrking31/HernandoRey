@@ -28,9 +28,21 @@
         ]
       },
       {
-        "source": "{/,/index.html,/en.html,/sw.js,/manifest.webmanifest}",
+        "source": "{/,/index.html,/en.html,/sw.js,/tarjeta-sw.js,/manifest.webmanifest}",
         "headers": [
           { "key": "Cache-Control", "value": "no-cache" }
+        ]
+      },
+      {
+        "source": "/tarjeta{,/**}",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache" }
+        ]
+      },
+      {
+        "source": "/tarjeta/*.vcf",
+        "headers": [
+          { "key": "Content-Type", "value": "text/vcard; charset=utf-8" }
         ]
       },
       {
