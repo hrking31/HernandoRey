@@ -32,11 +32,11 @@ My personal site: a project portfolio, my résumé and a blog I write in **Obsid
 </p>
 
 <p align="center">
-  <img src="docs/capturas/movil-inicio.jpeg" alt="Home page on a phone, dark mode" width="28%">
-  &nbsp;&nbsp;
   <img src="docs/capturas/movil-proyectos.jpeg" alt="Projects on a phone, light mode" width="28%">
   &nbsp;&nbsp;
   <img src="docs/capturas/movil-blog.jpeg" alt="Blog on a phone, light mode" width="28%">
+  &nbsp;&nbsp;
+  <img src="docs/capturas/movil-tarjeta.jpeg" alt="Digital card on a phone, dark mode" width="28%">
 </p>
 
 <details>
@@ -70,6 +70,7 @@ What you can't see from the outside: all the content is edited from a private pa
 - **ATS-friendly PDF résumé:** generated in the browser from the panel (single column, selectable text) and published for download.
 - Installable **PWA**, light and dark mode (follows the system preference) and responsive design.
 - **Share previews** on LinkedIn and WhatsApp (Open Graph).
+- **Digital card** for NFC and QR: saves the contact, works offline and is editable from the panel.
 - **Scroll animations** without libraries: IntersectionObserver, View Transitions and CSS, respecting *reduced motion*.
 - **Continuous deployment:** every push to `main` is linted, built and published by GitHub Actions; every pull request gets its own preview.
 

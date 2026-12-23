@@ -32,11 +32,11 @@ Mi sitio personal: portafolio de proyectos, CV y un blog que escribo en **Obsidi
 </p>
 
 <p align="center">
-  <img src="docs/capturas/movil-inicio.jpeg" alt="Página de inicio en un celular, modo oscuro" width="28%">
-  &nbsp;&nbsp;
   <img src="docs/capturas/movil-proyectos.jpeg" alt="Proyectos en un celular, modo claro" width="28%">
   &nbsp;&nbsp;
   <img src="docs/capturas/movil-blog.jpeg" alt="Blog en un celular, modo claro" width="28%">
+  &nbsp;&nbsp;
+  <img src="docs/capturas/movil-tarjeta.jpeg" alt="Tarjeta digital en un celular, modo oscuro" width="28%">
 </p>
 
 <details>
@@ -70,6 +70,7 @@ Lo que no se ve desde fuera: todo el contenido se edita desde un panel privado.
 - **CV en PDF para ATS:** se genera en el navegador desde el panel (una columna, texto seleccionable) y se publica para descargarlo.
 - **PWA** instalable, modo claro y oscuro (respeta la preferencia del sistema) y diseño adaptable.
 - **Vista previa al compartir** en LinkedIn y WhatsApp (Open Graph).
+- **Tarjeta digital** para NFC y QR: guarda el contacto, funciona sin internet y se edita desde el panel.
 - **Animaciones al hacer scroll** sin librerías: IntersectionObserver, View Transitions y CSS, respetando _reducir movimiento_.
 - **Despliegue continuo:** cada push a `main` se revisa, compila y publica solo con GitHub Actions; cada pull request recibe su propia vista previa.
 
