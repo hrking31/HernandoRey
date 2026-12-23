@@ -78,6 +78,7 @@ Lo que no se ve desde fuera: todo el contenido se edita desde un panel privado.
 
 | Área                  | Herramientas                                                                               |
 | --------------------- | ------------------------------------------------------------------------------------------ |
+| Lenguaje              | JavaScript                                                                                 |
 | Frontend              | React 18, React Router 7, Vite 6, Tailwind CSS 4                                           |
 | Idiomas y PDF         | i18next, react-i18next, React PDF                                                          |
 | Pruebas               | Vitest                                                                                     |
