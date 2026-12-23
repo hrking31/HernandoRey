@@ -78,6 +78,7 @@ What you can't see from the outside: all the content is edited from a private pa
 
 | Area | Tools |
 |---|---|
+| Language | JavaScript                                       |
 | Frontend | React 18, React Router 7, Vite 6, Tailwind CSS 4 |
 | Languages and PDF | i18next, react-i18next, React PDF |
 | Testing | Vitest |
